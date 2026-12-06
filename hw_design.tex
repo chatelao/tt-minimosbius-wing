@@ -1,0 +1,247 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\setmainfont{Noto Sans}
+\setmonofont{Noto Sans Mono}[Scale=0.9]
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{24, 78, 119}
+\definecolor{muted}{RGB}{90, 100, 112}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdftitle={Multi-PDK Analog-Wing \& RP2350B Lab Platform Specification}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE\bfseries\color{accent} Hardware Specification: Multi-PDK Analog-Wing Under-Carrier \& RP2350B Lab Platform}\\[0.5em]
+    {\large\color{muted} KiCad-Validated Architecture for Tiny Tapeout ETR DevBoard (v3.2/v3.3, SKY130 \& IHP CMOS5)}
+\end{center}
+
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+\section{Project Goal \& Pedagogical Approach}
+
+The goal is a low-barrier, mechanically bulletproof, and fully featured teaching and learning environment for analog circuit design based on a \textbf{Tiny Tapeout ETR Demoboard} (revisions \texttt{v3.2} and \texttt{v3.3}, RP2350B QFN-80) hosting \textbf{mini-MOSbius} or other Tiny Tapeout analog/mixed-signal ASICs. The platform safely supports \textbf{IHP SG13CMOS5L / SG13G2} ($V_{\text{DD,LV}} = 1.2\,\text{V}$ or $1.5\,\text{V}$, optional HV $3.3\,\text{V}$), \textbf{SKY130 core-only analog} ($V_{\text{DD}} = 1.8\,\text{V}$), and \textbf{SKY130 dual-rail 3.3\,V analog} ($V_{\text{DPWR}} = 1.8\,\text{V}$, $V_{\text{APWR}} = 3.3\,\text{V}$, as used by \texttt{ttsky25b-minimosbius} with \texttt{uses\_3v3:\ true}) without hardware modifications, while maintaining \textbf{100\% backward compatibility} with unmodified stock ETR Demoboards. Verified Demoboard pinouts and CAD coordinates are archived in \texttt{devboard-desc/} (\texttt{README.md}, \texttt{interfaces-electrical.md}, \texttt{mechanical-dimensions.md}, and \texttt{interfaces.json}).
+
+Students can explore analog ASIC circuits in three modes:
+\begin{enumerate}
+    \item \textbf{Stand-Alone Mode (Directly on the Board):} Intuitive experimentation without a laptop using potentiometers, push buttons, perceptual/clipping LEDs, and audio I/O (headphones / audio-in from a smartphone or laptop).
+    \item \textbf{Compact Lab Mode (RP2350B + Laptop):} Precise characterization (IV curves, time-domain waveforms, Bode plots) by using the RP2350B Demoboard as a programmable signal generator (via an on-Wing SPI DAC on \texttt{J12}) and dual-channel oscilloscope via USB.
+    \item \textbf{Classic Lab Mode:} Seamless connection to conventional benchtop instruments (oscilloscopes, function generators, digital multimeters, bench power supplies) via mechanically durable, optionally populatable through-hole (THT) connectors.
+\end{enumerate}
+
+\section{System Requirements \& Compatibility Guarantee}
+
+\subsection{100\% Backward Compatibility Mandate}
+\begin{itemize}
+    \item \textbf{Zero Stock ETR Modifications:} The Analog Wing works out of the box with unmodified, off-the-shelf Tiny Tapeout ETR Demoboards (\texttt{v3.2} and \texttt{v3.3}; no desoldering of top-facing headers required).
+    \item \textbf{Preserved Pinouts \& Connectors:} All existing ETR interfaces---the Hirose DF12 ASIC breakout connectors (\texttt{J5}: 60-pin + 50-pin), the top $2.54\,\text{mm}$ $2\times 16$ \texttt{ANALOG} header (\texttt{J13} on \texttt{v3.3} / \texttt{J14} on \texttt{v3.2}), the middle-right $2\times 5$ \texttt{ADC} header (\texttt{J12} on \texttt{v3.3} / \texttt{J16} on \texttt{v3.2}), the \texttt{v3.3} $1\times 2$ \texttt{Iref} header (\texttt{J11}), right-edge \texttt{MUX/PWR} (\texttt{J7}), digital PMOD sockets (\texttt{J14--J16}), DIP switches (\texttt{SW1}), and 7-segment display (\texttt{U4})---remain 100\% intact and unobstructed.
+    \item \textbf{Additive-Only DevBoard Revisions:} Any optional enhancements proposed for future ETR Demoboard revisions (Section~\ref{sec:etr-enhancements}) are implemented strictly as parallel, non-breaking additions or DNP (Do Not Populate) footprints.
+\end{itemize}
+
+\subsection{Functional \& Electrical Requirements}
+\begin{itemize}
+    \item \textbf{Multi-PDK Ratiometric Operation:} Seamless support across $1.2\,\text{V}$ / $1.5\,\text{V}$ (IHP LV), $1.8\,\text{V}$ (SKY130 core), and $3.3\,\text{V}$ (SKY130 \texttt{VAPWR} used by \texttt{mini-MOSbius} and IHP HV) by deriving all signal, bias, DAC, and clamping thresholds from a selectable/buffered target reference $V_{\text{REF,ASIC}}$.
+    \item \textbf{ASIC Overvoltage \& Latch-Up Protection:} No analog input (\texttt{ua[x]}) may be driven below $-0.3\,\text{V}$ or above $V_{\text{REF,ASIC}} + 0.3\,\text{V}$ (and never above $3.6\,\text{V}$ absolute max), even when students connect high-level audio sources ($1\text{--}2\,\text{V}_{\text{rms}}$) or misconfigured benchtop function generators ($\pm 5\,\text{V}$).
+    \item \textbf{USB Voltage \& Fuse Budget Compliance:} Full PSRR down to $4.75\,\text{V}$ USB sag while respecting the Demoboard's $350\,\text{mA}$ hold PTC fuse (\texttt{F1}, \texttt{0ZCK0035FF2G}), which leaves $\le 150\,\text{mA}$ continuous external Wing headroom on Demoboard \texttt{VBUS} / \texttt{+3V3}.
+    \item \textbf{Low-Noise Mixed-Signal Partitioning:} Strict spatial separation between switching digital components (RP2350B, SMPS inductor \texttt{L1}, $12\,\text{MHz}$ crystal \texttt{Y1}, QSPI flash \texttt{U7}, USB-C \texttt{J1}, 7-segment \texttt{U4}, OLED charge pump) and sensitive analog front-end circuitry.
+\end{itemize}
+
+\section{Mechanical Architecture: Oversized Under-Carrier PCB}
+
+To survive classroom BNC/SMA coax torque and pushbutton forces while keeping the $50 \times 50\,\text{mm}$ Hirose DF12 ASIC breakout completely accessible for swapping SKY130 and IHP CMOS5 chips, the Analog Wing is designed as an \textbf{oversized 4-layer under-carrier PCB} mounted directly beneath the ETR Demoboard:
+
+\begin{itemize}
+    \item \textbf{Verified ETR Footprint \& Bottom-Left Datum:} All mechanical alignment uses the \textbf{Bottom-Left $(0, 0)$ corner} as an invariant datum across both ETR \texttt{v3.2} ($85.0 \times 80.0\,\text{mm}$) and \texttt{v3.3} ($85.0 \times 85.0\,\text{mm}$; $R = 3.2\,\text{mm}$ corner radius, $1.561\,\text{mm}$ 4-layer FR4). Relative to Bottom-Left, \texttt{MT2}, \texttt{J12} (\texttt{ADC}), \texttt{J7} / \texttt{J8}, \texttt{J14--J16} PMODs, and the $50 \times 50\,\text{mm}$ breakout envelope ($X = 20.23\text{--}70.23\,\text{mm}$, $Y_{\text{BL}} = 23.20\text{--}73.20\,\text{mm}$, $5.0\,\text{mm}$ DF12 stack height) remain coordinate-identical; only \texttt{MT1} ($Y_{\text{BL}} = 76.0 \to 81.0\,\text{mm}$), \texttt{J1} USB-C, and \texttt{J13} \texttt{ANALOG} ($Y_{\text{BL}} = 75.0 \to 79.0\,\text{mm}$) shift upward in \texttt{v3.3}.
+    \item \textbf{Exposed Perimeter Apron:} The under-carrier extends beyond the $85 \times 85\,\text{mm}$ ETR footprint (approx.\ $130 \times 120\,\text{mm}$ total) to form an accessible outer apron hosting all BNC/SMA jacks, $3.5\,\text{mm}$ audio jacks, potentiometers, pushbuttons, patch matrix, test loops, and status LEDs. Diagonal breakout pry corners at $(20.23, 73.20)$ and $(70.23, 23.20)\,\text{mm}$ BL remain unobstructed.
+    \item \textbf{Two-Bolt Diagonal Mounting + Corner Supports:} Stock ETR Demoboards provide \textbf{two diagonal $3.2\,\text{mm}$ M3 mounting holes} plated to \texttt{GND}: \texttt{MT1} at $(4.0, 81.0)\,\text{mm}$ BL (\texttt{v3.3}) / $(4.0, 76.0)\,\text{mm}$ BL (\texttt{v3.2}) and \texttt{MT2} at $(77.0, 8.5)\,\text{mm}$ BL. The under-carrier uses a \textbf{slotted or dual-position M3 footprint at \texttt{MT1}} plus $8\text{--}12\,\text{mm}$ M3 standoffs at \texttt{MT1} / \texttt{MT2} (clearing \texttt{B.Cu} solder jumpers \texttt{JP2..JP9} and THT tails), paired with \textbf{two insulated nylon support posts or silicone bumpers} beneath the unbolted Bottom-Left and Top-Right ETR corners. Tall rubber feet ($\ge 5\,\text{mm}$) or a 3D-printed ESD-safe bottom tray transfer 100\% of cable torque and button forces straight into the bench.
+    \item \textbf{Non-Destructive Wrap-Around Interconnects:} Because stock ETR Demoboards use top-facing headers (often factory or kit-populated on \texttt{J13} and \texttt{J12}, or DNP on raw boards), matching shrouded headers on the exposed Wing apron connect via ultra-short ($\le 4\,\text{cm}$) \textbf{keyed wrap-around IDC ribbon cables} to \texttt{J13} (\texttt{ANALOG}), \texttt{J12} (\texttt{ADC}), and optionally \texttt{J7} (\texttt{VBUS}) or the breakout $1\times 12$ header (\texttt{V\_ASIC\_SENSE}). This avoids ETR desoldering and absorbs the $4\,\text{mm}$ \texttt{v3.2} / \texttt{v3.3} \texttt{J13} shift.
+    \item \textbf{Analog Keep-Out Zone (EMI Shielding):} The PCB region directly beneath the ETR Demoboard's RP2350B \texttt{U6} $(43.32, 33.97)\,\text{mm}$ BL, SMPS core inductor \texttt{L1} $(46.95, 44.40)\,\text{mm}$ BL, $12\,\text{MHz}$ crystal \texttt{Y1} $(43.10, 22.70)\,\text{mm}$ BL, QSPI flash \texttt{U7} $(45.20, 52.10)\,\text{mm}$ BL, USB-C \texttt{J1} $(76.21, 82.50)\,\text{mm}$ BL, and 7-segment display \texttt{U4} $(75.50, 23.50)\,\text{mm}$ BL is designated as a \textbf{strict analog keep-out zone} (solid grounded shield pour on Layer~1 or central cutout) to prevent magnetic $dI/dt$ and parallel-plate capacitive coupling:
+    \begin{equation}
+        C_{\text{couple}} = \frac{\varepsilon_0 A}{d}
+    \end{equation}
+    into high-impedance \texttt{ua[x]} nodes. All active analog circuitry resides on the exposed outer apron.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Validated Stock ETR Demoboard Interface Map (\texttt{v3.3} primary; \texttt{v3.2} deltas noted; see \texttt{devboard-desc/}).}
+\label{tab:etr-map}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}L{2.7cm} L{2.1cm} L{2.4cm} Y @{}}
+\toprule
+Interface & \texttt{v3.3} / \texttt{v3.2} Ref & BOM Status & Verified Signals \& Wing Role \\
+\midrule
+\texttt{ANALOG} ($2\times 16$) & \texttt{J13} / \texttt{J14} & DNP (kit-populated) & 22$\times$ analog nets (\texttt{/A../X}), 9$\times$ \texttt{GND}, 1$\times$ \texttt{+3V3}; \texttt{v3.3} adds \texttt{SP3022} ESD TVS (5\,V/6\,V); \texttt{v3.2} had $10\,\text{M}\Omega$ pull-downs. \\
+\addlinespace
+\texttt{ADC} ($2\times 5$) & \texttt{J12} / \texttt{J16} & DNP (kit-populated) & \texttt{GPIO41..43} (\texttt{ADC1..3} / \texttt{SPI1\_CSn,SCK,TX}), \texttt{GPIO45} (\texttt{J12.7=ADC5}), \texttt{GPIO44} (\texttt{J12.8=ADC4}), 4$\times$ \texttt{GND}, \texttt{+3V3}. \\
+\addlinespace
+\texttt{Iref} ($1\times 2$) & \texttt{J11} / --- & DNP (\texttt{v3.3} only) & \texttt{GPIO12} PWM current source ($0\text{--}330\,\mu\text{A}$ via \texttt{U5/Q1}, $\sim 2.2\,\text{V}$ compliance at $100\,\mu\text{A}$), \texttt{GND}. \\
+\addlinespace
+\texttt{MUX/PWR} ($1\times 16$) & \texttt{J7} / \texttt{J8} & DNP & \textbf{Only \texttt{VBUS} (5\,V) tap (\texttt{J7.16}, behind \texttt{F1}=350\,mA)}, \texttt{+3V3}, \texttt{GND}, \texttt{ctrl\_ena/inc/rst}, \texttt{res0..4}. \\
+\addlinespace
+Digital PMODs ($3\times 2\times 6$) & \texttt{J14--J16} / \texttt{J11--J13} & \textbf{SMT Populated} & \texttt{ui\_in[0..7]}, \texttt{uio[0..7]}, \texttt{uo\_out[0..7]}; free for detached SPI OLED on \texttt{J15} + user trigger on spare \texttt{uio}. \\
+\addlinespace
+Breakout Local ($1\times 12$) & SKY \texttt{J2} / IHP \texttt{J1} & DNP on breakout & \textbf{Only tap for ASIC core rails} (\texttt{VCCD}=1.8\,V, \texttt{VDD\_CORE}=1.2\,V, \texttt{VDDA}=3.3\,V, \texttt{VAA}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Electrical Architecture (Ratiometric Multi-PDK Concept)}
+
+The Analog Wing operates internally on a low-noise $+3.3\,\text{V}$ (or optional $+3.6\,\text{V}$) analog supply for all op-amps, while deriving \textbf{all signal, bias, DAC, clipping, and protection thresholds ratiometrically} from $V_{\text{REF,ASIC}}$.
+
+\subsection{Subsystem 1: Power Supply, Reference Buffer, Patch Matrix \& Analog Front-End}
+\begin{itemize}
+    \item \textbf{Power Budget \& Low-Noise LDO ($+3.3\,\text{V}$ / opt.\ $+3.6\,\text{V}$):} A low-noise LDO (e.g., RT9013-33 or TPS7A20) generates $+3.3\,\text{V}$ from $5\,\text{V}$ \texttt{VBUS} with $\ge 1.45\,\text{V}$ dropout headroom at $4.75\,\text{V}$ USB sag (an optional $+3.6\,\text{V}$ LDO variant yields $\ge 1.15\,\text{V}$ dropout margin while giving op-amps $0.3\,\text{V}$ linear headroom above $3.3\,\text{V}$ \texttt{mini-MOSbius} rails). Because ETR \texttt{VBUS} at \texttt{J7.16} sits behind PTC fuse \texttt{F1} ($350\,\text{mA}$ hold) and the Demoboard + breakout draw $180\text{--}200\,\text{mA}$, Wing power from \texttt{J7.16} is strictly budgeted to $\le 150\,\text{mA}$ continuous; an isolated Wing USB-C / bench $5\,\text{V}$ input jumper is provided for stand-alone or high-load lab operation without backfeeding ETR \texttt{VBUS}.
+    \item \textbf{Buffered Target Reference $V_{\text{REF,ASIC}}$ \& Mid-Rail $V_{\text{MID}}$:} Because no Demoboard header carries ASIC core voltage ($1.8\,\text{V}$ / $1.2\,\text{V}$), the target reference is selected via a rotary/slide switch (\texttt{1.2V / 1.5V / 1.8V / 3.3V}) or optional \texttt{Auto-Sense} flying lead to the breakout's $1\times 12$ header (\texttt{SKY130 J2.6 / J2.12} or \texttt{IHP J1.9 / J1.6}), then low-impedance buffered as $V_{\text{REF,ASIC}}$. Note that \texttt{ttsky25b-minimosbius} uses \texttt{VAPWR = 3.3\,V} (\texttt{uses\_3v3:\ true}, 5\,V I/O FETs) whereas IHP CMOS5 LV uses $1.2\,\text{V}$ / $1.5\,\text{V}$. A precision $1:1$ divider and buffer generate the ratiometric virtual ground:
+    \begin{equation}
+        V_{\text{MID}} = \frac{1}{2} V_{\text{REF,ASIC}}
+    \end{equation}
+    yielding $0.60\,\text{V}$ / $0.75\,\text{V}$ (IHP LV), $0.90\,\text{V}$ (SKY130 $1.8\,\text{V}$), and $1.65\,\text{V}$ (SKY130 \texttt{VAPWR} $3.3\,\text{V}$).
+    \item \textbf{Shuttle- \& PDK-Agnostic \texttt{J13} Patch Matrix:} \texttt{J13} exposes 22 letters (\texttt{/A../X}, skipping \texttt{I, O}), with three vertically swapped pairs (\texttt{E/F}, \texttt{L/M}, \texttt{S/T}) and breakout-grounded unused pins (\texttt{A, B, E, H, L, M, N, P} on SKY130). Moreover, \texttt{mini-MOSbius} moves across shuttles (\texttt{ttsky25a / 26a}: \texttt{K, C, J, D, G, F}; \texttt{ttsky25b}: \texttt{Q, W, X, R, T, U}). A dedicated \textbf{6-channel jumper/crosspoint patch matrix} between the \texttt{J13} IDC header and Wing channels (\texttt{bus1..5}, \texttt{ibias}) prevents shorting grounded breakout lines and supports every shuttle and PDK.
+    \item \textbf{Analog Buffers:} Quad CMOS RRIO op-amp with moderate bandwidth and low quiescent current (e.g., MCP664 or OPA4376 instead of the oscillation-prone $250\,\text{MHz}$ OPA4354) buffering \texttt{bus1, bus2, bus4} (\texttt{ua[0, 1, 3]} or selectable channels) to $50\,\Omega$ outputs and internal loads, plus buffering the DC sweep potentiometer.
+    \item \textbf{Bias Current Source:} On-Wing LM334 ($13\text{--}250\,\mu\text{A}$) with K/F range switch and a \textbf{1N4148 temperature-compensation diode} ($+0.33\,\%/\text{K}$ mitigation). While ETR \texttt{v3.3} includes a PWM current source on \texttt{J11} (\texttt{GPIO12}, $\sim 2.2\,\text{V}$ compliance at $100\,\mu\text{A}$ falling to $\sim 0.7\,\text{V}$ at $250\,\mu\text{A}$), the on-Wing LM334 guarantees \texttt{v3.2} compatibility, stand-alone use, and $>2.0\,\text{V}$ compliance into \texttt{mini-MOSbius}'s diode-connected bias mirror ($V_{\text{GS}} \approx 1.0\text{--}1.2\,\text{V}$).
+\end{itemize}
+
+\subsection{Subsystem 2: Adaptive ASIC Input Protection (Clamping)}
+Demoboard \texttt{v3.3}'s \texttt{SP3022-01ETG-MS} diodes ($0.25\,\text{pF}$, $V_{\text{RWM}} = 5\,\text{V}$, $V_{\text{BR}} = 6\,\text{V}$) provide ESD protection only, not low-voltage oxide protection. Therefore, every external \texttt{ua[x]} input path on the Wing includes a series current-limiting resistor ($R_{\text{prot}} \approx 1\,\text{k}\Omega$, min.\ $0.25\,\text{W}$) paired with fast Schottky clamping diodes (BAT54S) to \texttt{GND} and buffered $V_{\text{REF,ASIC}}$. Protection automatically scales to $1.2\,\text{V}$, $1.5\,\text{V}$, $1.8\,\text{V}$, or $3.3\,\text{V}$, respecting the SKY130 \texttt{tt\_asw\_3v3} on-chip analog switch limits ($R < 500\,\Omega$, $C < 5\,\text{pF}$, $I_{\max} = 4\,\text{mA}$).
+
+\subsection{Subsystem 3: Tactile Controls \& Full Audio-In / Audio-Out}
+\begin{itemize}
+    \item \textbf{Potentiometers:} Two thumbwheel pots for DC sweep ($0 \dots V_{\text{REF,ASIC}}$) and LM334 bias current.
+    \item \textbf{Push Buttons:} A debounced \textbf{Step Button} injecting a ratiometric voltage step ($20\,\% \to 80\,\%$ of $V_{\text{REF,ASIC}}$) for instant step-response testing without a laptop, plus a \textbf{User/Trigger Button} routed via jumper to a spare \texttt{uio} pin (all 8 pins of \texttt{uio[0..7]} are unused by \texttt{mini-MOSbius}).
+    \item \textbf{Audio-In Stage ($3.5\,\text{mm}$ TRS Jack):} Passive stereo-to-mono summing via two $10\,\text{k}\Omega$ resistors (prevents shorting L/R outputs), followed by a $10\,\text{k}\Omega$ logarithmic level attenuator (scaling $1\text{--}2\,\text{V}_{\text{rms}}$ line outputs safely down for $1.2\,\text{V}$ IHP chips) and an AC-coupled ratiometric bias-tee ($C_{\text{in}} = 2.2\,\mu\text{F}$, $R_{\text{bias}} = 100\,\text{k}\Omega$ to $V_{\text{MID}}$):
+    \begin{equation}
+        f_{c,\text{audio}} = \frac{1}{2\pi R_{\text{bias}} C_{\text{in}}} = \frac{1}{2\pi (100\,\text{k}\Omega)(2.2\,\mu\text{F})} \approx 0.72\,\text{Hz}
+    \end{equation}
+    routed through Subsystem~2 clamping and a slide switch (\texttt{Audio-In / 50R / DAC}) to the selected \texttt{ua[x]} channel.
+    \item \textbf{Headphone-Out ($3.5\,\text{mm}$ TRS Jack):} Post-buffer $20\,\text{Hz}$ DC blocker ($C_{\text{out}} \ge 100\,\mu\text{F}$) + $68\,\Omega$ ear/op-amp protection resistor (safe for $16\,\Omega$ earbuds + 2-student Y-splitter; Tip and Ring driven in parallel).
+    \item \textbf{Digital Boot \& Loading Rules:} External digital drivers must stay High-Z on \texttt{ui\_in[0..7]} during RP2350B boot so shuttle ROM auto-detection succeeds (\texttt{SW1} OFF). Note that \texttt{uo\_out[0..7]} drive 7-segment display \texttt{U4} via $510\,\Omega$ unless \texttt{B.Cu} jumpers \texttt{JP2..JP9} are cut. On \texttt{mini-MOSbius}, the shift register uses \texttt{ui\_in[0]} = \texttt{dat\_in}, \texttt{ui\_in[1]} = \texttt{enable}, \texttt{ui\_in[2]} = \texttt{rst\_n}, \texttt{clk}, and \texttt{uo\_out[0]} = \texttt{dat\_out}.
+\end{itemize}
+
+\subsection{Subsystem 4: Analog Status \& Clipping LEDs}
+\begin{itemize}
+    \item \textbf{Precision Level Indicator:} Dedicated dual op-amp (MCP6002) configured as an active precision rectifier + RC decay driving a neutral-white ($4000\,\text{K}\text{--}5000\,\text{K}$) LED---eliminating the $0.6\,\text{V}$ passive diode dead zone (critical for $1.2\,\text{V}$ IHP signals).
+    \item \textbf{Ratiometric Clipping Indicator:} Dedicated window comparator (TLV3202 or LM393) monitoring $< 10\,\%\,V_{\text{REF,ASIC}}$ and $> 90\,\%\,V_{\text{REF,ASIC}}$, driving a red LED ($\le 1\,\text{mA}$) with zero PWM noise.
+\end{itemize}
+
+\subsection{Subsystem 5: On-Wing RP2350B Signal Generator (12-Bit SPI DAC via \texttt{J12})}
+Because neither the ETR Demoboard nor the RP2350B includes a built-in hardware DAC, an external 12-bit dual SPI DAC (\textbf{MCP4922}) is placed \textbf{directly on the Analog Wing} and driven over \textbf{RP2350B \texttt{SPI1} via \texttt{J12} Pins 3--5}:
+\begin{itemize}
+    \item \textbf{Zero-Collision \texttt{J12} SPI Assignment:} \texttt{J12.3} (\texttt{GPIO41} = \texttt{SPI1\_CSn}), \texttt{J12.4} (\texttt{GPIO42} = \texttt{SPI1\_SCK}), and \texttt{J12.5} (\texttt{GPIO43} = \texttt{SPI1\_TX}), with \texttt{MCP4922} \texttt{LDAC} tied to \texttt{GND} (write-only SPI, leaving \texttt{ui\_in} / \texttt{uio} / \texttt{uo\_out} 100\% untouched). When SPI clocks are gated/idle during quiet DC or noise measurements, the DAC is 100\% silent.
+    \item \textbf{Automatic Ratiometric Scaling:} The \texttt{MCP4922} \texttt{VREF} pin ties directly to buffered $V_{\text{REF,ASIC}}$ ($\text{Gain} = 1\times$), preserving full 12-bit dynamic range across all PDKs ($1.2\text{--}3.3\,\text{V}$):
+    \begin{equation}
+        \text{SNR}_{\text{ideal}} = 6.02N + 1.76\,\text{dB} \approx 74.0\,\text{dB} \quad (N = 12)
+    \end{equation}
+    and making it impossible to overdrive the ASIC in software.
+\end{itemize}
+
+\subsection{Subsystem 6: Corrected Analog-to-RP2350B ADC Bridge (via \texttt{J12.7--8})}
+On the RP2350B QFN-80, \texttt{uio[1, 2]} (\texttt{GPIO26, 27}) are digital-only pins without ADC capability; true 12-bit SAR ADC inputs reside on \texttt{GPIO40..47}, five of which (\texttt{GPIO41..45}) are brought out on \texttt{J12}. Pairing \texttt{J12.8} (\texttt{GPIO44} / \texttt{ADC4}) and \texttt{J12.7} (\texttt{GPIO45} / \texttt{ADC5}---note the swapped Pin 7/8 numbering on \texttt{J12}) with \texttt{SPI1} on \texttt{J12.3--5} delivers both DAC stimulus and dual-channel acquisition through a single 10-pin IDC header:
+\begin{itemize}
+    \item \textbf{True Anti-Aliasing Filter:} Replaces the ineffective $1.59\,\text{MHz}$ RC network ($1\,\text{k}\Omega / 100\,\text{pF}$) with $R = 1\,\text{k}\Omega$ and $C = 3.3\,\text{nF}$, placing the cutoff safely below the Nyquist frequency ($f_{\text{Nyquist}} = 125\,\text{kHz}$ at $250\,\text{kSPS}$/ch):
+    \begin{equation}
+        f_{c,\text{AA}} = \frac{1}{2\pi R C} = \frac{1}{2\pi (1\,\text{k}\Omega)(3.3\,\text{nF})} \approx 48.2\,\text{kHz} < 125\,\text{kHz}
+    \end{equation}
+    The $1\,\text{k}\Omega$ resistor also bounds fault current and protects against unintended pin contention.
+    \item \textbf{RP2350B ADC Constraints \& Erratum E9:} Unlike Bank~0 digital GPIOs, \texttt{GPIO40..47} are \textbf{not 5\,V tolerant} ($-0.3\,\text{V}$ to $+3.6\,\text{V}$ max, clamping diode to \texttt{+3V3}; never drive when the Demoboard is unpowered), and \texttt{ADC\_AVDD} shares digital \texttt{+3V3}. On RP2350 \textbf{A2} silicon, firmware must disable the pad input buffer (\texttt{IE = 0}) during ADC sampling to avoid Erratum~E9 leakage (fixed in A4 stepping).
+    \item \textbf{Tight Ground Return \& Dynamic Range Boost:} Routed via interleaved \texttt{GND--SIG--GND} pins (\texttt{J12.1, 2, 6, 9}) in the short wrap-around IDC cable, with a switchable $\times 1 / \times 2$ gain stage ahead of the $3.3\,\text{V}$ RP2350B ADC to maximize ENOB for $1.2\,\text{V}$ IHP CMOS5 signals (keeping $\times 1$ for $3.3\,\text{V}$ \texttt{mini-MOSbius} signals).
+\end{itemize}
+
+\subsection{Subsystem 7: Display \& Laptop Integration}
+\begin{itemize}
+    \item \textbf{Primary UI (Laptop):} USB-CDC / WebUSB browser interface (oscilloscope, FFT, function generator, Bode plot, CSV export) with selectable PDK profile (\texttt{IHP CMOS5 1.2V / 1.5V} / \texttt{SKY130 1.8V} / \texttt{SKY130 VAPWR 3.3V}).
+    \item \textbf{Detached OLED (ETR PMOD):} Optional $0.96'' / 1.3''$ SPI OLED (SSD1306 / SH1106) plugged directly into ETR \texttt{BIDIR} PMOD \texttt{J15} (freed because \texttt{J12} handles DAC + ADC) as a compact status/trigger/frequency monitor, keeping its $\sim 100\,\text{kHz}$ charge pump off the Analog Wing.
+\end{itemize}
+
+\subsection{Subsystem 8: Robust Benchtop Lab Instrument Interfaces (Optional DNP THT)}
+Mechanically durable THT footprints placed along the outer apron (can be left unpopulated / DNP from the factory and hand-soldered later):
+\begin{itemize}
+    \item \textbf{Coaxial Connectors (THT BNC/SMA Combo):} Buffered \texttt{CH1\_OUT} / \texttt{CH2\_OUT} ($50\,\Omega$ series) and \texttt{EXT\_GEN\_IN} (jumper-selectable $50\,\Omega$ termination + Subsystem~2 clamping).
+    \item \textbf{Oscilloscope Probe \& GND Test Loops:} THT Keystone 5000/5010 loops on \texttt{ua[0..4]}, \texttt{VREF\_ASIC}, \texttt{V\_MID}, \texttt{BIAS\_OUT}, and \texttt{DAC\_OUT}, each paired immediately adjacent to a dedicated \texttt{GND} loop for short 10:1 probe ground springs.
+    \item \textbf{Multimeter Connections (DNP):} Edge THT pads for $2\,\text{mm}$ banana jacks or $5.08\,\text{mm}$ screw terminals (\texttt{GND}, \texttt{VREF\_ASIC}, and an inline \texttt{I\_BIAS\_MEAS} current-shunt jumper).
+\end{itemize}
+
+\newpage
+\section{Optional Sub-\texorpdfstring{\$}{\textdollar}0.25 ETR DevBoard Enhancements}
+\label{sec:etr-enhancements}
+
+While ETR \texttt{v3.3} already added \texttt{J12} (\texttt{ADC1..5}), \texttt{J11} (\texttt{Iref}), and ESD TVS diodes on \texttt{J13}, adding the following 100\% backward-compatible, near-zero-cost passive and copper-only features to future ETR Demoboard and breakout revisions would eliminate the remaining manual wiring steps without breaking any existing connectors or workflows:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.3cm} Y Y @{}}
+\toprule
+Optional ETR Feature & Est.\ BOM & Backward-Compatibility Strategy & Benefit for the Analog Wing \\
+\midrule
+1.~\texttt{V\_ASIC\_SENSE} via Unused \texttt{DF12} Pins & $\sim \$0.01$ ($100\,\Omega$ res.) & Route breakout \texttt{VCCD}/\texttt{VDDA}/\texttt{VDD\_CORE} through unused \texttt{J5} pins (\texttt{L25, L29, R14}) to an auxiliary pad; \texttt{J13} unchanged. & Makes $V_{\text{REF,ASIC}}$ ($1.2/1.5/1.8/3.3\,\text{V}$) \textbf{100\% automatic}---eliminates flying lead to breakout $1\times 12$. \\
+\addlinespace
+2.~Expose Spare RP2350B Pins (\texttt{GPIO13, ADC6, ADC7}) & $\$0.00\text{--}\$0.05$ (DNP) & Bring out the 3 unconnected \texttt{v3.3} RP2350B pads (\texttt{QFN-80} pins 12, 57, 58) alongside \texttt{J12}. & Adds \texttt{LDAC}/trigger GPIO + 2 more ADC channels while keeping \texttt{uio}/\texttt{J15} untouched. \\
+\addlinespace
+3.~Parallel Unified Single-Edge Header & $\$0.00\text{--}\$0.15$ (DNP) & Placed in parallel with \texttt{J13} (\texttt{ANALOG}) and \texttt{J12} (\texttt{ADC}) on one edge. & Bundles \texttt{ua[x]}, interleaved \texttt{AGND}, \texttt{5V}, \texttt{V\_ASIC\_SENSE}, and \texttt{J12} \texttt{SPI1/ADC} on one keyed connector. \\
+\addlinespace
+4.~Higher-Headroom Wing \texttt{5V} Tap + Kelvin \texttt{AGND} & $\sim \$0.03$ (0603 bead / $\ge 500\,\text{mA}$ \texttt{F1}) & Dedicated post-fuse/bead \texttt{5V\_WING} tap (or $750\,\text{mA}$ \texttt{F1}) + Kelvin \texttt{AGND}; main ETR tree unchanged. & Removes the $150\,\text{mA}$ \texttt{F1} headroom bottleneck and improves analog return isolation. \\
+\addlinespace
+5.~Breakout \texttt{VAPWR}/\texttt{VCCD} Shunt Jumpers & $\sim \$0.02$ (2-pin + shunt) & Replace breakout $0\,\Omega$ supply jumpers (\texttt{R14/R15} SKY, \texttt{R4/R9} IHP) with closed 2-pin shunts. & Lets students insert an ammeter inline to measure microamp ASIC core/analog currents. \\
+\addlinespace
+6.~4-Corner Integer-Grid M3 Holes + DXF & $\$0.00$ (drill/copper) & Upgrade from 2 diagonal holes (\texttt{MT1, MT2}) to 4-corner M3 holes on a $5\,\text{mm}$ grid + published DXF. & Eliminates corner flex under BNC/button forces and enables drop-in \texttt{v3.x} carriers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+\section{Consolidated Summary of Improvements}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.2cm} Y Y @{}}
+\toprule
+Area & Original Proposal & Final Validated Multi-PDK Design & Mitigated Risk / Key Gain \\
+\midrule
+Mechanical Mounting & Unspecified / cantilevered edge wing & \textbf{Oversized under-carrier + slotted \texttt{MT1}/\texttt{MT2} M3 standoffs + corner supports + IDC} & Fits both \texttt{v3.2} ($80\,\text{mm}$) and \texttt{v3.3} ($85\,\text{mm}$); absorbs BNC torque; keeps DF12 swappable. \\
+\addlinespace
+Technology Support & Fixed at $1.8\,\text{V}$ (SKY130) & \textbf{Ratiometric via $V_{\text{REF,ASIC}}$ ($1.2/1.5/1.8/3.3\,\text{V}$) + \texttt{J13} patch matrix} & Safe across IHP LV, SKY130 core, \& $3.3\,\text{V}$ \texttt{mini-MOSbius}; handles shuttle/PDK pin shifts. \\
+\addlinespace
+Analog LDO \& Power & $+4.5\,\text{V}$ from $5\,\text{V}$ USB & \textbf{$+3.3\,\text{V}$ (opt.\ $+3.6\,\text{V}$) LDO + $\le 150\,\text{mA}$ \texttt{F1} budget / opt.\ ext.\ 5\,V} & Prevents PSRR collapse during $4.75\,\text{V}$ USB sag and avoids tripping ETR $350\,\text{mA}$ PTC \texttt{F1}. \\
+\addlinespace
+ASIC Protection & Unspecified & \textbf{$1\,\text{k}\Omega$ + BAT54S clamping to $V_{\text{REF,ASIC}}$ (beyond \texttt{v3.3} 5\,V TVS)} & Prevents gate-oxide stress, ESD damage, and latch-up from Audio-In or lab gens. \\
+\addlinespace
+Audio-In & Simple $0.9\,\text{V}$ bias-tee & \textbf{Stereo-to-mono summing + level pot + AC coupling to $V_{\text{MID}}$} & Prevents shorting stereo sources and clipping $1.2\,\text{V}$ IHP chips. \\
+\addlinespace
+Signal Generator & Missing (RP2350B has no DAC) & \textbf{On-Wing 12-bit MCP4922 on \texttt{J12} \texttt{SPI1} (\texttt{GPIO41--43}), tied to $V_{\text{REF,ASIC}}$} & Full 12-bit resolution, zero \texttt{uio} collisions, silent when idle, impossible to overdrive. \\
+\addlinespace
+ADC Filter & $1\,\text{k}\Omega / 100\,\text{pF}$ ($1.59\,\text{MHz}$) on \texttt{uio[1,2]} & \textbf{$1\,\text{k}\Omega / 3.3\,\text{nF}$ ($\approx 48.2\,\text{kHz}$) + opt.\ $\times 2$ gain on \texttt{J12.7--8} (\texttt{ADC5/4})} & Corrects RP2350B QFN-80 ADC pins, true Nyquist anti-aliasing, and higher IHP ENOB. \\
+\addlinespace
+Controls \& LEDs & Pots only; passive diode LEDs & \textbf{+ Step/Trigger buttons; precision rectifier + ratiometric comparator} & Instant step-response testing; eliminates $0.6\,\text{V}$ LED dead zone. \\
+\addlinespace
+Benchtop Lab I/O & SMAs only & \textbf{DNP THT BNC/SMA, Keystone probe + GND loops, $2\,\text{mm}$ jacks} & Mechanically robust operation with standard lab scopes and multimeters. \\
+\addlinespace
+ETR Compatibility & Assumed custom wiring & \textbf{100\% stock ETR \texttt{v3.2}/\texttt{v3.3} compatible + optional sub-\$0.25 taps} & Works immediately on existing boards while simplifying future revisions. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

@@ -1,0 +1,7934 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "title": "Tiny Tapeout ETR Demoboard & Breakout Interface Specification",
+    "primary_revision": "v3.3",
+    "also_covered_revision": "v3.2",
+    "sources": {
+      "tt_demo_pcb_repo": "https://github.com/TinyTapeout/tt-demo-pcb",
+      "tt_demo_pcb_v3p3_commit": "bbf3dd1f771d5aed249b07ddf130b3ddc8261d60",
+      "tt_demo_pcb_v3p2_commit": "d830790c",
+      "breakout_pcb_repo": "https://github.com/TinyTapeout/breakout-pcb",
+      "breakout_pcb_commit": "91a2bf189b53b0523ef83e2edc4d76c770e7d5b4",
+      "pcb_files_repo": "https://github.com/TinyTapeout/pcb-files",
+      "pcb_files_commit": "4d6aa7d91db2b9f4f0ac8b83af80e99ee1a25cc9",
+      "tt_micropython_firmware_repo": "https://github.com/TinyTapeout/tt-micropython-firmware"
+    },
+    "stackup_v3p3": {
+      "layers": 4,
+      "board_thickness_mm": 1.561,
+      "soldermask_color": "Blue",
+      "copper_thickness_mm": 0.035,
+      "dielectric_thickness_mm": [
+        0.1855,
+        1.03,
+        0.1855
+      ],
+      "material": "FR4-7628"
+    }
+  },
+  "coordinate_systems": {
+    "top_left": {
+      "description": "Board Top-Left corner (0, 0), +X right, +Y down (KiCad convention)",
+      "v3p3_kicad_origin_mm": [
+        67.0,
+        12.5
+      ],
+      "v3p2_kicad_origin_mm": [
+        67.0,
+        17.5
+      ]
+    },
+    "bottom_left": {
+      "description": "Board Bottom-Left corner (0, 0), +X right, +Y up (invariant datum across v3.2 and v3.3)",
+      "v3p3_kicad_origin_mm": [
+        67.0,
+        97.5
+      ],
+      "v3p2_kicad_origin_mm": [
+        67.0,
+        97.5
+      ]
+    }
+  },
+  "board_outline": {
+    "v3p3": {
+      "width_mm": 85.0,
+      "height_mm": 85.0,
+      "corner_radius_mm": 3.2
+    },
+    "v3p2": {
+      "width_mm": 85.0,
+      "height_mm": 80.0,
+      "corner_radius_mm": 3.2
+    }
+  },
+  "mounting_holes": {
+    "v3p3": [
+      {
+        "designator": "MT1",
+        "x_tl": 4.0,
+        "y_tl": 4.0,
+        "x_bl": 4.0,
+        "y_bl": 81.0,
+        "drill_mm": 3.2,
+        "screw_size": "M3",
+        "net": "GND",
+        "plated": true
+      },
+      {
+        "designator": "MT2",
+        "x_tl": 77.0,
+        "y_tl": 76.5,
+        "x_bl": 77.0,
+        "y_bl": 8.5,
+        "drill_mm": 3.2,
+        "screw_size": "M3",
+        "net": "GND",
+        "plated": true
+      }
+    ],
+    "v3p2": [
+      {
+        "designator": "MT1",
+        "x_tl": 4.0,
+        "y_tl": 4.0,
+        "x_bl": 4.0,
+        "y_bl": 76.0,
+        "drill_mm": 3.2,
+        "screw_size": "M3",
+        "net": "GND",
+        "plated": true
+      },
+      {
+        "designator": "MT2",
+        "x_tl": 77.0,
+        "y_tl": 71.5,
+        "x_bl": 77.0,
+        "y_bl": 8.5,
+        "drill_mm": 3.2,
+        "screw_size": "M3",
+        "net": "GND",
+        "plated": true
+      }
+    ]
+  },
+  "connectors": {
+    "v3p3": {
+      "J1": {
+        "designator": "J1",
+        "role": "USB-C Power & Full-Speed USB Data",
+        "value": "USB_C",
+        "footprint": "TinyTapeout:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in JLC PCBA BOM",
+        "origin_tl": [
+          76.21,
+          2.5
+        ],
+        "origin_bl": [
+          76.21,
+          82.5
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": null,
+        "pin_count": 22,
+        "pins": [
+          {
+            "pin": "A1",
+            "net": "GND",
+            "x_tl": 79.46,
+            "y_tl": 6.545,
+            "x_bl": 79.46,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B1",
+            "net": "GND",
+            "x_tl": 72.96,
+            "y_tl": 6.545,
+            "x_bl": 72.96,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 80.53,
+            "y_tl": 5.63,
+            "x_bl": 80.53,
+            "y_bl": 79.37,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 80.53,
+            "y_tl": 1.45,
+            "x_bl": 80.53,
+            "y_bl": 83.55,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 71.89,
+            "y_tl": 5.63,
+            "x_bl": 71.89,
+            "y_bl": 79.37,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 71.89,
+            "y_tl": 1.45,
+            "x_bl": 71.89,
+            "y_bl": 83.55,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "A4",
+            "net": "VBUSRW",
+            "x_tl": 78.66,
+            "y_tl": 6.545,
+            "x_bl": 78.66,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B4",
+            "net": "VBUSRW",
+            "x_tl": 73.76,
+            "y_tl": 6.545,
+            "x_bl": 73.76,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A5",
+            "net": "/CC1",
+            "x_tl": 77.46,
+            "y_tl": 6.545,
+            "x_bl": 77.46,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B5",
+            "net": "/CC2",
+            "x_tl": 74.46,
+            "y_tl": 6.545,
+            "x_bl": 74.46,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A6",
+            "net": "usb_d+",
+            "x_tl": 76.46,
+            "y_tl": 6.545,
+            "x_bl": 76.46,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B6",
+            "net": "usb_d+",
+            "x_tl": 75.46,
+            "y_tl": 6.545,
+            "x_bl": 75.46,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A7",
+            "net": "usb_d-",
+            "x_tl": 75.96,
+            "y_tl": 6.545,
+            "x_bl": 75.96,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B7",
+            "net": "usb_d-",
+            "x_tl": 76.96,
+            "y_tl": 6.545,
+            "x_bl": 76.96,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A8",
+            "net": "unconnected-(J1-SBU1-PadA8)",
+            "x_tl": 74.96,
+            "y_tl": 6.545,
+            "x_bl": 74.96,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B8",
+            "net": "unconnected-(J1-SBU2-PadB8)",
+            "x_tl": 77.96,
+            "y_tl": 6.545,
+            "x_bl": 77.96,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A9",
+            "net": "VBUSRW",
+            "x_tl": 73.76,
+            "y_tl": 6.545,
+            "x_bl": 73.76,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B9",
+            "net": "VBUSRW",
+            "x_tl": 78.66,
+            "y_tl": 6.545,
+            "x_bl": 78.66,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A12",
+            "net": "GND",
+            "x_tl": 72.96,
+            "y_tl": 6.545,
+            "x_bl": 72.96,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B12",
+            "net": "GND",
+            "x_tl": 79.46,
+            "y_tl": 6.545,
+            "x_bl": 79.46,
+            "y_bl": 78.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "",
+            "net": "",
+            "x_tl": 79.1,
+            "y_tl": 5.1,
+            "x_bl": 79.1,
+            "y_bl": 79.9,
+            "type": "np_thru_hole",
+            "drill_mm": 0.65
+          },
+          {
+            "pin": "",
+            "net": "",
+            "x_tl": 73.32,
+            "y_tl": 5.1,
+            "x_bl": 73.32,
+            "y_bl": 79.9,
+            "type": "np_thru_hole",
+            "drill_mm": 0.65
+          }
+        ]
+      },
+      "J4": {
+        "designator": "J4",
+        "role": "Bottom-right 1x4 OUTPUT extension (uo_out[0..3])",
+        "value": "Conn_01x04",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          81.58,
+          83.04
+        ],
+        "origin_bl": [
+          81.58,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 4,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uo_out0",
+            "x_tl": 81.58,
+            "y_tl": 83.04,
+            "x_bl": 81.58,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uo_out1",
+            "x_tl": 79.04,
+            "y_tl": 83.04,
+            "x_bl": 79.04,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uo_out2",
+            "x_tl": 76.5,
+            "y_tl": 83.04,
+            "x_bl": 76.5,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "uo_out3",
+            "x_tl": 73.96,
+            "y_tl": 83.04,
+            "x_bl": 73.96,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J5": {
+        "designator": "J5",
+        "role": "Hirose DF12 Breakout Carrier Interface (60-pin L + 50-pin R)",
+        "value": "TT_HRS_BREAKOUT_REVB",
+        "footprint": "TinyTapeout:TT_HRS_CARRIER_REVC",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "Mates with J2 (50p) and J3 (60p) SMT populated in JLC BOM",
+        "origin_tl": [
+          26.225,
+          33.8
+        ],
+        "origin_bl": [
+          26.225,
+          51.2
+        ],
+        "rotation_deg": 0.0,
+        "pitch_mm": 0.5,
+        "pin_count": 114,
+        "pins": [
+          {
+            "pin": "L1",
+            "net": "+3V3",
+            "x_tl": 24.425,
+            "y_tl": 26.5,
+            "x_bl": 24.425,
+            "y_bl": 58.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R1",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 42.75,
+            "x_bl": 62.425,
+            "y_bl": 42.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "",
+            "x_tl": 26.225,
+            "y_tl": 24.75,
+            "x_bl": 26.225,
+            "y_bl": 60.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "",
+            "x_tl": 64.225,
+            "y_tl": 41.0,
+            "x_bl": 64.225,
+            "y_bl": 44.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L2",
+            "net": "/A",
+            "x_tl": 28.025,
+            "y_tl": 26.5,
+            "x_bl": 28.025,
+            "y_bl": 58.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R2",
+            "net": "VBUS",
+            "x_tl": 66.025,
+            "y_tl": 42.75,
+            "x_bl": 66.025,
+            "y_bl": 42.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S2",
+            "net": "",
+            "x_tl": 26.225,
+            "y_tl": 42.75,
+            "x_bl": 26.225,
+            "y_bl": 42.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S2",
+            "net": "",
+            "x_tl": 64.225,
+            "y_tl": 56.5,
+            "x_bl": 64.225,
+            "y_bl": 28.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L3",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 27.0,
+            "x_bl": 24.425,
+            "y_bl": 58.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R3",
+            "net": "/uo_out7",
+            "x_tl": 62.425,
+            "y_tl": 43.25,
+            "x_bl": 62.425,
+            "y_bl": 41.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L4",
+            "net": "/B",
+            "x_tl": 28.025,
+            "y_tl": 27.0,
+            "x_bl": 28.025,
+            "y_bl": 58.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R4",
+            "net": "VBUS",
+            "x_tl": 66.025,
+            "y_tl": 43.25,
+            "x_bl": 66.025,
+            "y_bl": 41.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L5",
+            "net": "uio0",
+            "x_tl": 24.425,
+            "y_tl": 27.5,
+            "x_bl": 24.425,
+            "y_bl": 57.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R5",
+            "net": "/uo_out6",
+            "x_tl": 62.425,
+            "y_tl": 43.75,
+            "x_bl": 62.425,
+            "y_bl": 41.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L6",
+            "net": "/C",
+            "x_tl": 28.025,
+            "y_tl": 27.5,
+            "x_bl": 28.025,
+            "y_bl": 57.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R6",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 43.75,
+            "x_bl": 66.025,
+            "y_bl": 41.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L7",
+            "net": "uio1",
+            "x_tl": 24.425,
+            "y_tl": 28.0,
+            "x_bl": 24.425,
+            "y_bl": 57.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R7",
+            "net": "/uo_out5",
+            "x_tl": 62.425,
+            "y_tl": 44.25,
+            "x_bl": 62.425,
+            "y_bl": 40.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L8",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 28.0,
+            "x_bl": 28.025,
+            "y_bl": 57.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R8",
+            "net": "+3V3",
+            "x_tl": 66.025,
+            "y_tl": 44.25,
+            "x_bl": 66.025,
+            "y_bl": 40.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L9",
+            "net": "uio2",
+            "x_tl": 24.425,
+            "y_tl": 28.5,
+            "x_bl": 24.425,
+            "y_bl": 56.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R9",
+            "net": "/uo_out4",
+            "x_tl": 62.425,
+            "y_tl": 44.75,
+            "x_bl": 62.425,
+            "y_bl": 40.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L10",
+            "net": "/D",
+            "x_tl": 28.025,
+            "y_tl": 28.5,
+            "x_bl": 28.025,
+            "y_bl": 56.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R10",
+            "net": "+3V3",
+            "x_tl": 66.025,
+            "y_tl": 44.75,
+            "x_bl": 66.025,
+            "y_bl": 40.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L11",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 29.0,
+            "x_bl": 24.425,
+            "y_bl": 56.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R11",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 45.25,
+            "x_bl": 62.425,
+            "y_bl": 39.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L12",
+            "net": "/E",
+            "x_tl": 28.025,
+            "y_tl": 29.0,
+            "x_bl": 28.025,
+            "y_bl": 56.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R12",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 45.25,
+            "x_bl": 66.025,
+            "y_bl": 39.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L13",
+            "net": "uio3",
+            "x_tl": 24.425,
+            "y_tl": 29.5,
+            "x_bl": 24.425,
+            "y_bl": 55.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R13",
+            "net": "uo_out3",
+            "x_tl": 62.425,
+            "y_tl": 45.75,
+            "x_bl": 62.425,
+            "y_bl": 39.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L14",
+            "net": "/F",
+            "x_tl": 28.025,
+            "y_tl": 29.5,
+            "x_bl": 28.025,
+            "y_bl": 55.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R14",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 45.75,
+            "x_bl": 66.025,
+            "y_bl": 39.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L15",
+            "net": "/uio4",
+            "x_tl": 24.425,
+            "y_tl": 30.0,
+            "x_bl": 24.425,
+            "y_bl": 55.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R15",
+            "net": "uo_out2",
+            "x_tl": 62.425,
+            "y_tl": 46.25,
+            "x_bl": 62.425,
+            "y_bl": 38.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L16",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 30.0,
+            "x_bl": 28.025,
+            "y_bl": 55.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R16",
+            "net": "/mng7",
+            "x_tl": 66.025,
+            "y_tl": 46.25,
+            "x_bl": 66.025,
+            "y_bl": 38.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L17",
+            "net": "/uio5",
+            "x_tl": 24.425,
+            "y_tl": 30.5,
+            "x_bl": 24.425,
+            "y_bl": 54.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R17",
+            "net": "uo_out1",
+            "x_tl": 62.425,
+            "y_tl": 46.75,
+            "x_bl": 62.425,
+            "y_bl": 38.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L18",
+            "net": "/G",
+            "x_tl": 28.025,
+            "y_tl": 30.5,
+            "x_bl": 28.025,
+            "y_bl": 54.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R18",
+            "net": "/mng6",
+            "x_tl": 66.025,
+            "y_tl": 46.75,
+            "x_bl": 66.025,
+            "y_bl": 38.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L19",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 31.0,
+            "x_bl": 24.425,
+            "y_bl": 54.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R19",
+            "net": "uo_out0",
+            "x_tl": 62.425,
+            "y_tl": 47.25,
+            "x_bl": 62.425,
+            "y_bl": 37.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L20",
+            "net": "/H",
+            "x_tl": 28.025,
+            "y_tl": 31.0,
+            "x_bl": 28.025,
+            "y_bl": 54.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R20",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 47.25,
+            "x_bl": 66.025,
+            "y_bl": 37.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L21",
+            "net": "/uio6",
+            "x_tl": 24.425,
+            "y_tl": 31.5,
+            "x_bl": 24.425,
+            "y_bl": 53.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R21",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 47.75,
+            "x_bl": 62.425,
+            "y_bl": 37.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L22",
+            "net": "/J",
+            "x_tl": 28.025,
+            "y_tl": 31.5,
+            "x_bl": 28.025,
+            "y_bl": 53.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R22",
+            "net": "/mng5",
+            "x_tl": 66.025,
+            "y_tl": 47.75,
+            "x_bl": 66.025,
+            "y_bl": 37.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L23",
+            "net": "/uio7",
+            "x_tl": 24.425,
+            "y_tl": 32.0,
+            "x_bl": 24.425,
+            "y_bl": 53.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R23",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 48.25,
+            "x_bl": 62.425,
+            "y_bl": 36.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L24",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 32.0,
+            "x_bl": 28.025,
+            "y_bl": 53.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R24",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 48.25,
+            "x_bl": 66.025,
+            "y_bl": 36.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L25",
+            "net": "",
+            "x_tl": 24.425,
+            "y_tl": 32.5,
+            "x_bl": 24.425,
+            "y_bl": 52.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R25",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 48.75,
+            "x_bl": 62.425,
+            "y_bl": 36.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L26",
+            "net": "/K",
+            "x_tl": 28.025,
+            "y_tl": 32.5,
+            "x_bl": 28.025,
+            "y_bl": 52.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R26",
+            "net": "/mng4",
+            "x_tl": 66.025,
+            "y_tl": 48.75,
+            "x_bl": 66.025,
+            "y_bl": 36.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L27",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 33.0,
+            "x_bl": 24.425,
+            "y_bl": 52.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R27",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 49.25,
+            "x_bl": 62.425,
+            "y_bl": 35.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L28",
+            "net": "/L",
+            "x_tl": 28.025,
+            "y_tl": 33.0,
+            "x_bl": 28.025,
+            "y_bl": 52.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R28",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 49.25,
+            "x_bl": 66.025,
+            "y_bl": 35.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L29",
+            "net": "",
+            "x_tl": 24.425,
+            "y_tl": 33.5,
+            "x_bl": 24.425,
+            "y_bl": 51.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R29",
+            "net": "res4",
+            "x_tl": 62.425,
+            "y_tl": 49.75,
+            "x_bl": 62.425,
+            "y_bl": 35.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L30",
+            "net": "/M",
+            "x_tl": 28.025,
+            "y_tl": 33.5,
+            "x_bl": 28.025,
+            "y_bl": 51.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R30",
+            "net": "/mng3",
+            "x_tl": 66.025,
+            "y_tl": 49.75,
+            "x_bl": 66.025,
+            "y_bl": 35.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L31",
+            "net": "ui_in0",
+            "x_tl": 24.425,
+            "y_tl": 34.0,
+            "x_bl": 24.425,
+            "y_bl": 51.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R31",
+            "net": "res3",
+            "x_tl": 62.425,
+            "y_tl": 50.25,
+            "x_bl": 62.425,
+            "y_bl": 34.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L32",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 34.0,
+            "x_bl": 28.025,
+            "y_bl": 51.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R32",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 50.25,
+            "x_bl": 66.025,
+            "y_bl": 34.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L33",
+            "net": "ui_in1",
+            "x_tl": 24.425,
+            "y_tl": 34.5,
+            "x_bl": 24.425,
+            "y_bl": 50.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R33",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 50.75,
+            "x_bl": 62.425,
+            "y_bl": 34.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L34",
+            "net": "/N",
+            "x_tl": 28.025,
+            "y_tl": 34.5,
+            "x_bl": 28.025,
+            "y_bl": 50.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R34",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 50.75,
+            "x_bl": 66.025,
+            "y_bl": 34.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L35",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 35.0,
+            "x_bl": 24.425,
+            "y_bl": 50.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R35",
+            "net": "res2",
+            "x_tl": 62.425,
+            "y_tl": 51.25,
+            "x_bl": 62.425,
+            "y_bl": 33.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L36",
+            "net": "/P",
+            "x_tl": 28.025,
+            "y_tl": 35.0,
+            "x_bl": 28.025,
+            "y_bl": 50.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R36",
+            "net": "/mng2",
+            "x_tl": 66.025,
+            "y_tl": 51.25,
+            "x_bl": 66.025,
+            "y_bl": 33.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L37",
+            "net": "ui_in2",
+            "x_tl": 24.425,
+            "y_tl": 35.5,
+            "x_bl": 24.425,
+            "y_bl": 49.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R37",
+            "net": "res1",
+            "x_tl": 62.425,
+            "y_tl": 51.75,
+            "x_bl": 62.425,
+            "y_bl": 33.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L38",
+            "net": "/Q",
+            "x_tl": 28.025,
+            "y_tl": 35.5,
+            "x_bl": 28.025,
+            "y_bl": 49.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R38",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 51.75,
+            "x_bl": 66.025,
+            "y_bl": 33.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L39",
+            "net": "ui_in3",
+            "x_tl": 24.425,
+            "y_tl": 36.0,
+            "x_bl": 24.425,
+            "y_bl": 49.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R39",
+            "net": "res0",
+            "x_tl": 62.425,
+            "y_tl": 52.25,
+            "x_bl": 62.425,
+            "y_bl": 32.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L40",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 36.0,
+            "x_bl": 28.025,
+            "y_bl": 49.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R40",
+            "net": "/mng1",
+            "x_tl": 66.025,
+            "y_tl": 52.25,
+            "x_bl": 66.025,
+            "y_bl": 32.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L41",
+            "net": "/ui_in4",
+            "x_tl": 24.425,
+            "y_tl": 36.5,
+            "x_bl": 24.425,
+            "y_bl": 48.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R41",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 52.75,
+            "x_bl": 62.425,
+            "y_bl": 32.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L42",
+            "net": "/R",
+            "x_tl": 28.025,
+            "y_tl": 36.5,
+            "x_bl": 28.025,
+            "y_bl": 48.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R42",
+            "net": "/mng0",
+            "x_tl": 66.025,
+            "y_tl": 52.75,
+            "x_bl": 66.025,
+            "y_bl": 32.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L43",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 37.0,
+            "x_bl": 24.425,
+            "y_bl": 48.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R43",
+            "net": "~{ctrl_sel_rst}",
+            "x_tl": 62.425,
+            "y_tl": 53.25,
+            "x_bl": 62.425,
+            "y_bl": 31.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L44",
+            "net": "/S",
+            "x_tl": 28.025,
+            "y_tl": 37.0,
+            "x_bl": 28.025,
+            "y_bl": 48.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R44",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 53.25,
+            "x_bl": 66.025,
+            "y_bl": 31.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L45",
+            "net": "/ui_in5",
+            "x_tl": 24.425,
+            "y_tl": 37.5,
+            "x_bl": 24.425,
+            "y_bl": 47.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R45",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 53.75,
+            "x_bl": 62.425,
+            "y_bl": 31.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L46",
+            "net": "/T",
+            "x_tl": 28.025,
+            "y_tl": 37.5,
+            "x_bl": 28.025,
+            "y_bl": 47.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R46",
+            "net": "ctrl_ena",
+            "x_tl": 66.025,
+            "y_tl": 53.75,
+            "x_bl": 66.025,
+            "y_bl": 31.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L47",
+            "net": "/ui_in6",
+            "x_tl": 24.425,
+            "y_tl": 38.0,
+            "x_bl": 24.425,
+            "y_bl": 47.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R47",
+            "net": "ctrl_sel_inc",
+            "x_tl": 62.425,
+            "y_tl": 54.25,
+            "x_bl": 62.425,
+            "y_bl": 30.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L48",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 38.0,
+            "x_bl": 28.025,
+            "y_bl": 47.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R48",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 54.25,
+            "x_bl": 66.025,
+            "y_bl": 30.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L49",
+            "net": "/ui_in7",
+            "x_tl": 24.425,
+            "y_tl": 38.5,
+            "x_bl": 24.425,
+            "y_bl": 46.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R49",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 54.75,
+            "x_bl": 62.425,
+            "y_bl": 30.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L50",
+            "net": "/U",
+            "x_tl": 28.025,
+            "y_tl": 38.5,
+            "x_bl": 28.025,
+            "y_bl": 46.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R50",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 54.75,
+            "x_bl": 66.025,
+            "y_bl": 30.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L51",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 39.0,
+            "x_bl": 24.425,
+            "y_bl": 46.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L52",
+            "net": "/V",
+            "x_tl": 28.025,
+            "y_tl": 39.0,
+            "x_bl": 28.025,
+            "y_bl": 46.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L53",
+            "net": "~{project_rst}",
+            "x_tl": 24.425,
+            "y_tl": 39.5,
+            "x_bl": 24.425,
+            "y_bl": 45.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L54",
+            "net": "/W",
+            "x_tl": 28.025,
+            "y_tl": 39.5,
+            "x_bl": 28.025,
+            "y_bl": 45.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L55",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 40.0,
+            "x_bl": 24.425,
+            "y_bl": 45.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L56",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 40.0,
+            "x_bl": 28.025,
+            "y_bl": 45.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L57",
+            "net": "/project_clk",
+            "x_tl": 24.425,
+            "y_tl": 40.5,
+            "x_bl": 24.425,
+            "y_bl": 44.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L58",
+            "net": "/X",
+            "x_tl": 28.025,
+            "y_tl": 40.5,
+            "x_bl": 28.025,
+            "y_bl": 44.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L59",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 41.0,
+            "x_bl": 24.425,
+            "y_bl": 44.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L60",
+            "net": "",
+            "x_tl": 28.025,
+            "y_tl": 41.0,
+            "x_bl": 28.025,
+            "y_bl": 44.0,
+            "type": "smd",
+            "drill_mm": null
+          }
+        ]
+      },
+      "J6": {
+        "designator": "J6",
+        "role": "Bottom-center 1x3 BIDIR extension (uio[0..2])",
+        "value": "Conn_01x03",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          56.18,
+          83.04
+        ],
+        "origin_bl": [
+          56.18,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 3,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uio0",
+            "x_tl": 56.18,
+            "y_tl": 83.04,
+            "x_bl": 56.18,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uio1",
+            "x_tl": 53.64,
+            "y_tl": 83.04,
+            "x_bl": 53.64,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uio2",
+            "x_tl": 51.1,
+            "y_tl": 83.04,
+            "x_bl": 51.1,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J7": {
+        "designator": "J7",
+        "role": "Right-edge 1x16 Project MUX, Power (VBUS, +3V3), and Reserved pins",
+        "value": "Conn_01x16",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          83.0,
+          70.78
+        ],
+        "origin_bl": [
+          83.0,
+          14.22
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": 2.54,
+        "pin_count": 16,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 70.78,
+            "x_bl": 83.0,
+            "y_bl": 14.22,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "+3V3",
+            "x_tl": 83.0,
+            "y_tl": 68.24,
+            "x_bl": 83.0,
+            "y_bl": 16.76,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 65.7,
+            "x_bl": 83.0,
+            "y_bl": 19.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "ctrl_sel_inc",
+            "x_tl": 83.0,
+            "y_tl": 63.16,
+            "x_bl": 83.0,
+            "y_bl": 21.84,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "ctrl_ena",
+            "x_tl": 83.0,
+            "y_tl": 60.62,
+            "x_bl": 83.0,
+            "y_bl": 24.38,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "~{ctrl_sel_rst}",
+            "x_tl": 83.0,
+            "y_tl": 58.08,
+            "x_bl": 83.0,
+            "y_bl": 26.92,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 55.54,
+            "x_bl": 83.0,
+            "y_bl": 29.46,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "res0",
+            "x_tl": 83.0,
+            "y_tl": 53.0,
+            "x_bl": 83.0,
+            "y_bl": 32.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "res1",
+            "x_tl": 83.0,
+            "y_tl": 50.46,
+            "x_bl": 83.0,
+            "y_bl": 34.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "res2",
+            "x_tl": 83.0,
+            "y_tl": 47.92,
+            "x_bl": 83.0,
+            "y_bl": 37.08,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "res3",
+            "x_tl": 83.0,
+            "y_tl": 45.38,
+            "x_bl": 83.0,
+            "y_bl": 39.62,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "res4",
+            "x_tl": 83.0,
+            "y_tl": 42.84,
+            "x_bl": 83.0,
+            "y_bl": 42.16,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "13",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 40.3,
+            "x_bl": 83.0,
+            "y_bl": 44.7,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "14",
+            "net": "+3V3",
+            "x_tl": 83.0,
+            "y_tl": 37.76,
+            "x_bl": 83.0,
+            "y_bl": 47.24,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "15",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 35.22,
+            "x_bl": 83.0,
+            "y_bl": 49.78,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "16",
+            "net": "VBUS",
+            "x_tl": 83.0,
+            "y_tl": 32.68,
+            "x_bl": 83.0,
+            "y_bl": 52.32,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J8": {
+        "designator": "J8",
+        "role": "Right-edge 1x2 RP2350B RUN / Reset header",
+        "value": "Conn_01x02",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          83.0,
+          78.395
+        ],
+        "origin_bl": [
+          83.0,
+          6.605
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": 2.54,
+        "pin_count": 2,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 78.395,
+            "x_bl": 83.0,
+            "y_bl": 6.605,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/RUN",
+            "x_tl": 83.0,
+            "y_tl": 75.855,
+            "x_bl": 83.0,
+            "y_bl": 9.145,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J9": {
+        "designator": "J9",
+        "role": "Bottom-left-center 1x3 uio3, ~project_rst, ext_project_clk",
+        "value": "Conn_01x03",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          33.32,
+          83.04
+        ],
+        "origin_bl": [
+          33.32,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 3,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uio3",
+            "x_tl": 33.32,
+            "y_tl": 83.04,
+            "x_bl": 33.32,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "~{project_rst}",
+            "x_tl": 30.78,
+            "y_tl": 83.04,
+            "x_bl": 30.78,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "ext_project_clk",
+            "x_tl": 28.24,
+            "y_tl": 83.04,
+            "x_bl": 28.24,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J10": {
+        "designator": "J10",
+        "role": "Bottom-left 1x4 INPUT extension (ui_in[0..3])",
+        "value": "Conn_01x04",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          10.46,
+          83.04
+        ],
+        "origin_bl": [
+          10.46,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 4,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "ui_in0",
+            "x_tl": 10.46,
+            "y_tl": 83.04,
+            "x_bl": 10.46,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "ui_in1",
+            "x_tl": 7.92,
+            "y_tl": 83.04,
+            "x_bl": 7.92,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "ui_in2",
+            "x_tl": 5.38,
+            "y_tl": 83.04,
+            "x_bl": 5.38,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "ui_in3",
+            "x_tl": 2.84,
+            "y_tl": 83.04,
+            "x_bl": 2.84,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J11": {
+        "designator": "J11",
+        "role": "Top-left 1x2 Programmable Current Source Output (/IREF)",
+        "value": "Conn_01x02",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated",
+        "origin_tl": [
+          16.441,
+          3.436
+        ],
+        "origin_bl": [
+          16.441,
+          81.564
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 2,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 16.441,
+            "y_tl": 3.436,
+            "x_bl": 16.441,
+            "y_bl": 81.564,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/IREF",
+            "x_tl": 13.901,
+            "y_tl": 3.436,
+            "x_bl": 13.901,
+            "y_bl": 81.564,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J12": {
+        "designator": "J12",
+        "role": "Middle-right 2x5 RP2350B ADC / Aux-GPIO header (ADC1..5 / GPIO41..45)",
+        "value": "Conn_02x05_Odd_Even",
+        "footprint": "Connector_PinSocket_2.54mm:PinSocket_2x05_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; optionally hand-populated in kits",
+        "origin_tl": [
+          74.88,
+          47.9
+        ],
+        "origin_bl": [
+          74.88,
+          37.1
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": 2.54,
+        "pin_count": 10,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 74.88,
+            "y_tl": 47.9,
+            "x_bl": 74.88,
+            "y_bl": 37.1,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "GND",
+            "x_tl": 77.42,
+            "y_tl": 47.9,
+            "x_bl": 77.42,
+            "y_bl": 37.1,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "/ADC1",
+            "x_tl": 74.88,
+            "y_tl": 45.36,
+            "x_bl": 74.88,
+            "y_bl": 39.64,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "/ADC2",
+            "x_tl": 77.42,
+            "y_tl": 45.36,
+            "x_bl": 77.42,
+            "y_bl": 39.64,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "/ADC3",
+            "x_tl": 74.88,
+            "y_tl": 42.82,
+            "x_bl": 74.88,
+            "y_bl": 42.18,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "GND",
+            "x_tl": 77.42,
+            "y_tl": 42.82,
+            "x_bl": 77.42,
+            "y_bl": 42.18,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/ADC5",
+            "x_tl": 74.88,
+            "y_tl": 40.28,
+            "x_bl": 74.88,
+            "y_bl": 44.72,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/ADC4",
+            "x_tl": 77.42,
+            "y_tl": 40.28,
+            "x_bl": 77.42,
+            "y_bl": 44.72,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "GND",
+            "x_tl": 74.88,
+            "y_tl": 37.74,
+            "x_bl": 74.88,
+            "y_bl": 47.26,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "+3V3",
+            "x_tl": 77.42,
+            "y_tl": 37.74,
+            "x_bl": 77.42,
+            "y_bl": 47.26,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J13": {
+        "designator": "J13",
+        "role": "Top-edge 2x16 ANALOG breakout header (/A../X, GND, +3V3)",
+        "value": "Conn_02x16_Odd_Even",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in JLC PCBA BOM; typically populated on shipped analog kits",
+        "origin_tl": [
+          25.2,
+          6.0
+        ],
+        "origin_bl": [
+          25.2,
+          79.0
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 32,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 25.2,
+            "y_tl": 6.0,
+            "x_bl": 25.2,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/A",
+            "x_tl": 25.2,
+            "y_tl": 3.46,
+            "x_bl": 25.2,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "/B",
+            "x_tl": 27.74,
+            "y_tl": 6.0,
+            "x_bl": 27.74,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "/C",
+            "x_tl": 27.74,
+            "y_tl": 3.46,
+            "x_bl": 27.74,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "/D",
+            "x_tl": 30.28,
+            "y_tl": 6.0,
+            "x_bl": 30.28,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "GND",
+            "x_tl": 30.28,
+            "y_tl": 3.46,
+            "x_bl": 30.28,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/F",
+            "x_tl": 32.82,
+            "y_tl": 6.0,
+            "x_bl": 32.82,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/E",
+            "x_tl": 32.82,
+            "y_tl": 3.46,
+            "x_bl": 32.82,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "GND",
+            "x_tl": 35.36,
+            "y_tl": 6.0,
+            "x_bl": 35.36,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/G",
+            "x_tl": 35.36,
+            "y_tl": 3.46,
+            "x_bl": 35.36,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "/H",
+            "x_tl": 37.9,
+            "y_tl": 6.0,
+            "x_bl": 37.9,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "/J",
+            "x_tl": 37.9,
+            "y_tl": 3.46,
+            "x_bl": 37.9,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "13",
+            "net": "/K",
+            "x_tl": 40.44,
+            "y_tl": 6.0,
+            "x_bl": 40.44,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "14",
+            "net": "GND",
+            "x_tl": 40.44,
+            "y_tl": 3.46,
+            "x_bl": 40.44,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "15",
+            "net": "/M",
+            "x_tl": 42.98,
+            "y_tl": 6.0,
+            "x_bl": 42.98,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "16",
+            "net": "/L",
+            "x_tl": 42.98,
+            "y_tl": 3.46,
+            "x_bl": 42.98,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "17",
+            "net": "GND",
+            "x_tl": 45.52,
+            "y_tl": 6.0,
+            "x_bl": 45.52,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "18",
+            "net": "/N",
+            "x_tl": 45.52,
+            "y_tl": 3.46,
+            "x_bl": 45.52,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "19",
+            "net": "/P",
+            "x_tl": 48.06,
+            "y_tl": 6.0,
+            "x_bl": 48.06,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "20",
+            "net": "/Q",
+            "x_tl": 48.06,
+            "y_tl": 3.46,
+            "x_bl": 48.06,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "21",
+            "net": "/R",
+            "x_tl": 50.6,
+            "y_tl": 6.0,
+            "x_bl": 50.6,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "22",
+            "net": "GND",
+            "x_tl": 50.6,
+            "y_tl": 3.46,
+            "x_bl": 50.6,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "23",
+            "net": "/T",
+            "x_tl": 53.14,
+            "y_tl": 6.0,
+            "x_bl": 53.14,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "24",
+            "net": "/S",
+            "x_tl": 53.14,
+            "y_tl": 3.46,
+            "x_bl": 53.14,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "25",
+            "net": "GND",
+            "x_tl": 55.68,
+            "y_tl": 6.0,
+            "x_bl": 55.68,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "26",
+            "net": "/U",
+            "x_tl": 55.68,
+            "y_tl": 3.46,
+            "x_bl": 55.68,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "27",
+            "net": "/V",
+            "x_tl": 58.22,
+            "y_tl": 6.0,
+            "x_bl": 58.22,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "28",
+            "net": "/W",
+            "x_tl": 58.22,
+            "y_tl": 3.46,
+            "x_bl": 58.22,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "29",
+            "net": "/X",
+            "x_tl": 60.76,
+            "y_tl": 6.0,
+            "x_bl": 60.76,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "30",
+            "net": "GND",
+            "x_tl": 60.76,
+            "y_tl": 3.46,
+            "x_bl": 60.76,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "31",
+            "net": "GND",
+            "x_tl": 63.3,
+            "y_tl": 6.0,
+            "x_bl": 63.3,
+            "y_bl": 79.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "32",
+            "net": "+3V3",
+            "x_tl": 63.3,
+            "y_tl": 3.46,
+            "x_bl": 63.3,
+            "y_bl": 81.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J14": {
+        "designator": "J14",
+        "role": "Bottom-left 2x6 INPUT PMOD socket (ui_in[0..7])",
+        "value": "613012243121",
+        "footprint": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in JLC PCBA BOM (PPTC062LJBN-RC)",
+        "origin_tl": [
+          25.7,
+          80.5
+        ],
+        "origin_bl": [
+          25.7,
+          4.5
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "ui_in0",
+            "x_tl": 25.7,
+            "y_tl": 80.5,
+            "x_bl": 25.7,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "ui_in1",
+            "x_tl": 23.16,
+            "y_tl": 80.5,
+            "x_bl": 23.16,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "ui_in2",
+            "x_tl": 20.62,
+            "y_tl": 80.5,
+            "x_bl": 20.62,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "ui_in3",
+            "x_tl": 18.08,
+            "y_tl": 80.5,
+            "x_bl": 18.08,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "GND",
+            "x_tl": 15.54,
+            "y_tl": 80.5,
+            "x_bl": 15.54,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "+3V3",
+            "x_tl": 13.0,
+            "y_tl": 80.5,
+            "x_bl": 13.0,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/ui_in4",
+            "x_tl": 25.7,
+            "y_tl": 83.04,
+            "x_bl": 25.7,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/ui_in5",
+            "x_tl": 23.16,
+            "y_tl": 83.04,
+            "x_bl": 23.16,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "/ui_in6",
+            "x_tl": 20.62,
+            "y_tl": 83.04,
+            "x_bl": 20.62,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/ui_in7",
+            "x_tl": 18.08,
+            "y_tl": 83.04,
+            "x_bl": 18.08,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "GND",
+            "x_tl": 15.54,
+            "y_tl": 83.04,
+            "x_bl": 15.54,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "+3V3",
+            "x_tl": 13.0,
+            "y_tl": 83.04,
+            "x_bl": 13.0,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J15": {
+        "designator": "J15",
+        "role": "Bottom-center 2x6 BIDIR PMOD socket (uio[0..7])",
+        "value": "613012243121",
+        "footprint": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in JLC PCBA BOM (PPTC062LJBN-RC)",
+        "origin_tl": [
+          48.56,
+          80.5
+        ],
+        "origin_bl": [
+          48.56,
+          4.5
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uio0",
+            "x_tl": 48.56,
+            "y_tl": 80.5,
+            "x_bl": 48.56,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uio1",
+            "x_tl": 46.02,
+            "y_tl": 80.5,
+            "x_bl": 46.02,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uio2",
+            "x_tl": 43.48,
+            "y_tl": 80.5,
+            "x_bl": 43.48,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "uio3",
+            "x_tl": 40.94,
+            "y_tl": 80.5,
+            "x_bl": 40.94,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "GND",
+            "x_tl": 38.4,
+            "y_tl": 80.5,
+            "x_bl": 38.4,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "+3V3",
+            "x_tl": 35.86,
+            "y_tl": 80.5,
+            "x_bl": 35.86,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/uio4",
+            "x_tl": 48.56,
+            "y_tl": 83.04,
+            "x_bl": 48.56,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/uio5",
+            "x_tl": 46.02,
+            "y_tl": 83.04,
+            "x_bl": 46.02,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "/uio6",
+            "x_tl": 43.48,
+            "y_tl": 83.04,
+            "x_bl": 43.48,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/uio7",
+            "x_tl": 40.94,
+            "y_tl": 83.04,
+            "x_bl": 40.94,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "GND",
+            "x_tl": 38.4,
+            "y_tl": 83.04,
+            "x_bl": 38.4,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "+3V3",
+            "x_tl": 35.86,
+            "y_tl": 83.04,
+            "x_bl": 35.86,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J16": {
+        "designator": "J16",
+        "role": "Bottom-right 2x6 OUTPUT PMOD socket (uo_out[0..7])",
+        "value": "613012243121",
+        "footprint": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in JLC PCBA BOM (PPTC062LJBN-RC)",
+        "origin_tl": [
+          71.42,
+          80.5
+        ],
+        "origin_bl": [
+          71.42,
+          4.5
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uo_out0",
+            "x_tl": 71.42,
+            "y_tl": 80.5,
+            "x_bl": 71.42,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uo_out1",
+            "x_tl": 68.88,
+            "y_tl": 80.5,
+            "x_bl": 68.88,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uo_out2",
+            "x_tl": 66.34,
+            "y_tl": 80.5,
+            "x_bl": 66.34,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "uo_out3",
+            "x_tl": 63.8,
+            "y_tl": 80.5,
+            "x_bl": 63.8,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "GND",
+            "x_tl": 61.26,
+            "y_tl": 80.5,
+            "x_bl": 61.26,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "+3V3",
+            "x_tl": 58.72,
+            "y_tl": 80.5,
+            "x_bl": 58.72,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/uo_out4",
+            "x_tl": 71.42,
+            "y_tl": 83.04,
+            "x_bl": 71.42,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/uo_out5",
+            "x_tl": 68.88,
+            "y_tl": 83.04,
+            "x_bl": 68.88,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "/uo_out6",
+            "x_tl": 66.34,
+            "y_tl": 83.04,
+            "x_bl": 66.34,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/uo_out7",
+            "x_tl": 63.8,
+            "y_tl": 83.04,
+            "x_bl": 63.8,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "GND",
+            "x_tl": 61.26,
+            "y_tl": 83.04,
+            "x_bl": 61.26,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "+3V3",
+            "x_tl": 58.72,
+            "y_tl": 83.04,
+            "x_bl": 58.72,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      }
+    },
+    "v3p2": {
+      "J1": {
+        "designator": "J1",
+        "role": "USB-C Power & Full-Speed USB Data",
+        "value": "USB_C",
+        "footprint": "TinyTapeout:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in v3.2 BOM",
+        "origin_tl": [
+          76.21,
+          2.5
+        ],
+        "origin_bl": [
+          76.21,
+          77.5
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": null,
+        "pin_count": 22,
+        "pins": [
+          {
+            "pin": "A1",
+            "net": "GND",
+            "x_tl": 79.46,
+            "y_tl": 6.545,
+            "x_bl": 79.46,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B1",
+            "net": "GND",
+            "x_tl": 72.96,
+            "y_tl": 6.545,
+            "x_bl": 72.96,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 80.53,
+            "y_tl": 5.63,
+            "x_bl": 80.53,
+            "y_bl": 74.37,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 80.53,
+            "y_tl": 1.45,
+            "x_bl": 80.53,
+            "y_bl": 78.55,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 71.89,
+            "y_tl": 5.63,
+            "x_bl": 71.89,
+            "y_bl": 74.37,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "Net-(J1-SHIELD)",
+            "x_tl": 71.89,
+            "y_tl": 1.45,
+            "x_bl": 71.89,
+            "y_bl": 78.55,
+            "type": "thru_hole",
+            "drill_mm": null
+          },
+          {
+            "pin": "A4",
+            "net": "VBUSRW",
+            "x_tl": 78.66,
+            "y_tl": 6.545,
+            "x_bl": 78.66,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B4",
+            "net": "VBUSRW",
+            "x_tl": 73.76,
+            "y_tl": 6.545,
+            "x_bl": 73.76,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A5",
+            "net": "/CC1",
+            "x_tl": 77.46,
+            "y_tl": 6.545,
+            "x_bl": 77.46,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B5",
+            "net": "/CC2",
+            "x_tl": 74.46,
+            "y_tl": 6.545,
+            "x_bl": 74.46,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A6",
+            "net": "usb_d+",
+            "x_tl": 76.46,
+            "y_tl": 6.545,
+            "x_bl": 76.46,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B6",
+            "net": "usb_d+",
+            "x_tl": 75.46,
+            "y_tl": 6.545,
+            "x_bl": 75.46,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A7",
+            "net": "usb_d-",
+            "x_tl": 75.96,
+            "y_tl": 6.545,
+            "x_bl": 75.96,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B7",
+            "net": "usb_d-",
+            "x_tl": 76.96,
+            "y_tl": 6.545,
+            "x_bl": 76.96,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A8",
+            "net": "unconnected-(J1-SBU1-PadA8)",
+            "x_tl": 74.96,
+            "y_tl": 6.545,
+            "x_bl": 74.96,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B8",
+            "net": "unconnected-(J1-SBU2-PadB8)",
+            "x_tl": 77.96,
+            "y_tl": 6.545,
+            "x_bl": 77.96,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A9",
+            "net": "VBUSRW",
+            "x_tl": 73.76,
+            "y_tl": 6.545,
+            "x_bl": 73.76,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B9",
+            "net": "VBUSRW",
+            "x_tl": 78.66,
+            "y_tl": 6.545,
+            "x_bl": 78.66,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "A12",
+            "net": "GND",
+            "x_tl": 72.96,
+            "y_tl": 6.545,
+            "x_bl": 72.96,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "B12",
+            "net": "GND",
+            "x_tl": 79.46,
+            "y_tl": 6.545,
+            "x_bl": 79.46,
+            "y_bl": 73.455,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "",
+            "net": "",
+            "x_tl": 79.1,
+            "y_tl": 5.1,
+            "x_bl": 79.1,
+            "y_bl": 74.9,
+            "type": "np_thru_hole",
+            "drill_mm": 0.65
+          },
+          {
+            "pin": "",
+            "net": "",
+            "x_tl": 73.32,
+            "y_tl": 5.1,
+            "x_bl": 73.32,
+            "y_bl": 74.9,
+            "type": "np_thru_hole",
+            "drill_mm": 0.65
+          }
+        ]
+      },
+      "J4": {
+        "designator": "J4",
+        "role": "Bottom-right 1x4 OUTPUT extension (uo_out[0..3])",
+        "value": "Conn_01x04",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          81.58,
+          78.04
+        ],
+        "origin_bl": [
+          81.58,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 4,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uo_out0",
+            "x_tl": 81.58,
+            "y_tl": 78.04,
+            "x_bl": 81.58,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uo_out1",
+            "x_tl": 79.04,
+            "y_tl": 78.04,
+            "x_bl": 79.04,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uo_out2",
+            "x_tl": 76.5,
+            "y_tl": 78.04,
+            "x_bl": 76.5,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "uo_out3",
+            "x_tl": 73.96,
+            "y_tl": 78.04,
+            "x_bl": 73.96,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J5": {
+        "designator": "J5",
+        "role": "Hirose DF12 Breakout Carrier Interface (60-pin L + 50-pin R)",
+        "value": "TT_HRS_BREAKOUT_REVB",
+        "footprint": "TinyTapeout:TT_HRS_CARRIER_REVC",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "Mates with J2 (50p) and J3 (60p) SMT populated",
+        "origin_tl": [
+          26.225,
+          28.8
+        ],
+        "origin_bl": [
+          26.225,
+          51.2
+        ],
+        "rotation_deg": 0.0,
+        "pitch_mm": 0.5,
+        "pin_count": 114,
+        "pins": [
+          {
+            "pin": "L1",
+            "net": "+3V3",
+            "x_tl": 24.425,
+            "y_tl": 21.5,
+            "x_bl": 24.425,
+            "y_bl": 58.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R1",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 37.75,
+            "x_bl": 62.425,
+            "y_bl": 42.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "",
+            "x_tl": 26.225,
+            "y_tl": 19.75,
+            "x_bl": 26.225,
+            "y_bl": 60.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S1",
+            "net": "",
+            "x_tl": 64.225,
+            "y_tl": 36.0,
+            "x_bl": 64.225,
+            "y_bl": 44.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L2",
+            "net": "/A",
+            "x_tl": 28.025,
+            "y_tl": 21.5,
+            "x_bl": 28.025,
+            "y_bl": 58.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R2",
+            "net": "VBUS",
+            "x_tl": 66.025,
+            "y_tl": 37.75,
+            "x_bl": 66.025,
+            "y_bl": 42.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S2",
+            "net": "",
+            "x_tl": 26.225,
+            "y_tl": 37.75,
+            "x_bl": 26.225,
+            "y_bl": 42.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "S2",
+            "net": "",
+            "x_tl": 64.225,
+            "y_tl": 51.5,
+            "x_bl": 64.225,
+            "y_bl": 28.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L3",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 22.0,
+            "x_bl": 24.425,
+            "y_bl": 58.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R3",
+            "net": "/uo_out7",
+            "x_tl": 62.425,
+            "y_tl": 38.25,
+            "x_bl": 62.425,
+            "y_bl": 41.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L4",
+            "net": "/B",
+            "x_tl": 28.025,
+            "y_tl": 22.0,
+            "x_bl": 28.025,
+            "y_bl": 58.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R4",
+            "net": "VBUS",
+            "x_tl": 66.025,
+            "y_tl": 38.25,
+            "x_bl": 66.025,
+            "y_bl": 41.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L5",
+            "net": "uio0",
+            "x_tl": 24.425,
+            "y_tl": 22.5,
+            "x_bl": 24.425,
+            "y_bl": 57.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R5",
+            "net": "/uo_out6",
+            "x_tl": 62.425,
+            "y_tl": 38.75,
+            "x_bl": 62.425,
+            "y_bl": 41.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L6",
+            "net": "/C",
+            "x_tl": 28.025,
+            "y_tl": 22.5,
+            "x_bl": 28.025,
+            "y_bl": 57.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R6",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 38.75,
+            "x_bl": 66.025,
+            "y_bl": 41.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L7",
+            "net": "uio1",
+            "x_tl": 24.425,
+            "y_tl": 23.0,
+            "x_bl": 24.425,
+            "y_bl": 57.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R7",
+            "net": "/uo_out5",
+            "x_tl": 62.425,
+            "y_tl": 39.25,
+            "x_bl": 62.425,
+            "y_bl": 40.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L8",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 23.0,
+            "x_bl": 28.025,
+            "y_bl": 57.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R8",
+            "net": "+3V3",
+            "x_tl": 66.025,
+            "y_tl": 39.25,
+            "x_bl": 66.025,
+            "y_bl": 40.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L9",
+            "net": "uio2",
+            "x_tl": 24.425,
+            "y_tl": 23.5,
+            "x_bl": 24.425,
+            "y_bl": 56.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R9",
+            "net": "/uo_out4",
+            "x_tl": 62.425,
+            "y_tl": 39.75,
+            "x_bl": 62.425,
+            "y_bl": 40.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L10",
+            "net": "/D",
+            "x_tl": 28.025,
+            "y_tl": 23.5,
+            "x_bl": 28.025,
+            "y_bl": 56.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R10",
+            "net": "+3V3",
+            "x_tl": 66.025,
+            "y_tl": 39.75,
+            "x_bl": 66.025,
+            "y_bl": 40.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L11",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 24.0,
+            "x_bl": 24.425,
+            "y_bl": 56.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R11",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 40.25,
+            "x_bl": 62.425,
+            "y_bl": 39.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L12",
+            "net": "/E",
+            "x_tl": 28.025,
+            "y_tl": 24.0,
+            "x_bl": 28.025,
+            "y_bl": 56.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R12",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 40.25,
+            "x_bl": 66.025,
+            "y_bl": 39.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L13",
+            "net": "uio3",
+            "x_tl": 24.425,
+            "y_tl": 24.5,
+            "x_bl": 24.425,
+            "y_bl": 55.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R13",
+            "net": "uo_out3",
+            "x_tl": 62.425,
+            "y_tl": 40.75,
+            "x_bl": 62.425,
+            "y_bl": 39.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L14",
+            "net": "/F",
+            "x_tl": 28.025,
+            "y_tl": 24.5,
+            "x_bl": 28.025,
+            "y_bl": 55.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R14",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 40.75,
+            "x_bl": 66.025,
+            "y_bl": 39.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L15",
+            "net": "/uio4",
+            "x_tl": 24.425,
+            "y_tl": 25.0,
+            "x_bl": 24.425,
+            "y_bl": 55.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R15",
+            "net": "uo_out2",
+            "x_tl": 62.425,
+            "y_tl": 41.25,
+            "x_bl": 62.425,
+            "y_bl": 38.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L16",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 25.0,
+            "x_bl": 28.025,
+            "y_bl": 55.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R16",
+            "net": "/mng7",
+            "x_tl": 66.025,
+            "y_tl": 41.25,
+            "x_bl": 66.025,
+            "y_bl": 38.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L17",
+            "net": "/uio5",
+            "x_tl": 24.425,
+            "y_tl": 25.5,
+            "x_bl": 24.425,
+            "y_bl": 54.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R17",
+            "net": "uo_out1",
+            "x_tl": 62.425,
+            "y_tl": 41.75,
+            "x_bl": 62.425,
+            "y_bl": 38.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L18",
+            "net": "/G",
+            "x_tl": 28.025,
+            "y_tl": 25.5,
+            "x_bl": 28.025,
+            "y_bl": 54.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R18",
+            "net": "/mng6",
+            "x_tl": 66.025,
+            "y_tl": 41.75,
+            "x_bl": 66.025,
+            "y_bl": 38.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L19",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 26.0,
+            "x_bl": 24.425,
+            "y_bl": 54.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R19",
+            "net": "uo_out0",
+            "x_tl": 62.425,
+            "y_tl": 42.25,
+            "x_bl": 62.425,
+            "y_bl": 37.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L20",
+            "net": "/H",
+            "x_tl": 28.025,
+            "y_tl": 26.0,
+            "x_bl": 28.025,
+            "y_bl": 54.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R20",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 42.25,
+            "x_bl": 66.025,
+            "y_bl": 37.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L21",
+            "net": "/uio6",
+            "x_tl": 24.425,
+            "y_tl": 26.5,
+            "x_bl": 24.425,
+            "y_bl": 53.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R21",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 42.75,
+            "x_bl": 62.425,
+            "y_bl": 37.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L22",
+            "net": "/J",
+            "x_tl": 28.025,
+            "y_tl": 26.5,
+            "x_bl": 28.025,
+            "y_bl": 53.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R22",
+            "net": "/mng5",
+            "x_tl": 66.025,
+            "y_tl": 42.75,
+            "x_bl": 66.025,
+            "y_bl": 37.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L23",
+            "net": "/uio7",
+            "x_tl": 24.425,
+            "y_tl": 27.0,
+            "x_bl": 24.425,
+            "y_bl": 53.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R23",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 43.25,
+            "x_bl": 62.425,
+            "y_bl": 36.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L24",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 27.0,
+            "x_bl": 28.025,
+            "y_bl": 53.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R24",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 43.25,
+            "x_bl": 66.025,
+            "y_bl": 36.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L25",
+            "net": "",
+            "x_tl": 24.425,
+            "y_tl": 27.5,
+            "x_bl": 24.425,
+            "y_bl": 52.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R25",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 43.75,
+            "x_bl": 62.425,
+            "y_bl": 36.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L26",
+            "net": "/K",
+            "x_tl": 28.025,
+            "y_tl": 27.5,
+            "x_bl": 28.025,
+            "y_bl": 52.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R26",
+            "net": "/mng4",
+            "x_tl": 66.025,
+            "y_tl": 43.75,
+            "x_bl": 66.025,
+            "y_bl": 36.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L27",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 28.0,
+            "x_bl": 24.425,
+            "y_bl": 52.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R27",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 44.25,
+            "x_bl": 62.425,
+            "y_bl": 35.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L28",
+            "net": "/L",
+            "x_tl": 28.025,
+            "y_tl": 28.0,
+            "x_bl": 28.025,
+            "y_bl": 52.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R28",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 44.25,
+            "x_bl": 66.025,
+            "y_bl": 35.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L29",
+            "net": "",
+            "x_tl": 24.425,
+            "y_tl": 28.5,
+            "x_bl": 24.425,
+            "y_bl": 51.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R29",
+            "net": "res4",
+            "x_tl": 62.425,
+            "y_tl": 44.75,
+            "x_bl": 62.425,
+            "y_bl": 35.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L30",
+            "net": "/M",
+            "x_tl": 28.025,
+            "y_tl": 28.5,
+            "x_bl": 28.025,
+            "y_bl": 51.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R30",
+            "net": "/mng3",
+            "x_tl": 66.025,
+            "y_tl": 44.75,
+            "x_bl": 66.025,
+            "y_bl": 35.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L31",
+            "net": "ui_in0",
+            "x_tl": 24.425,
+            "y_tl": 29.0,
+            "x_bl": 24.425,
+            "y_bl": 51.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R31",
+            "net": "res3",
+            "x_tl": 62.425,
+            "y_tl": 45.25,
+            "x_bl": 62.425,
+            "y_bl": 34.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L32",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 29.0,
+            "x_bl": 28.025,
+            "y_bl": 51.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R32",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 45.25,
+            "x_bl": 66.025,
+            "y_bl": 34.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L33",
+            "net": "ui_in1",
+            "x_tl": 24.425,
+            "y_tl": 29.5,
+            "x_bl": 24.425,
+            "y_bl": 50.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R33",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 45.75,
+            "x_bl": 62.425,
+            "y_bl": 34.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L34",
+            "net": "/N",
+            "x_tl": 28.025,
+            "y_tl": 29.5,
+            "x_bl": 28.025,
+            "y_bl": 50.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R34",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 45.75,
+            "x_bl": 66.025,
+            "y_bl": 34.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L35",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 30.0,
+            "x_bl": 24.425,
+            "y_bl": 50.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R35",
+            "net": "res2",
+            "x_tl": 62.425,
+            "y_tl": 46.25,
+            "x_bl": 62.425,
+            "y_bl": 33.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L36",
+            "net": "/P",
+            "x_tl": 28.025,
+            "y_tl": 30.0,
+            "x_bl": 28.025,
+            "y_bl": 50.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R36",
+            "net": "/mng2",
+            "x_tl": 66.025,
+            "y_tl": 46.25,
+            "x_bl": 66.025,
+            "y_bl": 33.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L37",
+            "net": "ui_in2",
+            "x_tl": 24.425,
+            "y_tl": 30.5,
+            "x_bl": 24.425,
+            "y_bl": 49.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R37",
+            "net": "res1",
+            "x_tl": 62.425,
+            "y_tl": 46.75,
+            "x_bl": 62.425,
+            "y_bl": 33.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L38",
+            "net": "/Q",
+            "x_tl": 28.025,
+            "y_tl": 30.5,
+            "x_bl": 28.025,
+            "y_bl": 49.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R38",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 46.75,
+            "x_bl": 66.025,
+            "y_bl": 33.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L39",
+            "net": "ui_in3",
+            "x_tl": 24.425,
+            "y_tl": 31.0,
+            "x_bl": 24.425,
+            "y_bl": 49.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R39",
+            "net": "res0",
+            "x_tl": 62.425,
+            "y_tl": 47.25,
+            "x_bl": 62.425,
+            "y_bl": 32.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L40",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 31.0,
+            "x_bl": 28.025,
+            "y_bl": 49.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R40",
+            "net": "/mng1",
+            "x_tl": 66.025,
+            "y_tl": 47.25,
+            "x_bl": 66.025,
+            "y_bl": 32.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L41",
+            "net": "/ui_in4",
+            "x_tl": 24.425,
+            "y_tl": 31.5,
+            "x_bl": 24.425,
+            "y_bl": 48.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R41",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 47.75,
+            "x_bl": 62.425,
+            "y_bl": 32.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L42",
+            "net": "/R",
+            "x_tl": 28.025,
+            "y_tl": 31.5,
+            "x_bl": 28.025,
+            "y_bl": 48.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R42",
+            "net": "/mng0",
+            "x_tl": 66.025,
+            "y_tl": 47.75,
+            "x_bl": 66.025,
+            "y_bl": 32.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L43",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 32.0,
+            "x_bl": 24.425,
+            "y_bl": 48.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R43",
+            "net": "~{ctrl_sel_rst}",
+            "x_tl": 62.425,
+            "y_tl": 48.25,
+            "x_bl": 62.425,
+            "y_bl": 31.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L44",
+            "net": "/S",
+            "x_tl": 28.025,
+            "y_tl": 32.0,
+            "x_bl": 28.025,
+            "y_bl": 48.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R44",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 48.25,
+            "x_bl": 66.025,
+            "y_bl": 31.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L45",
+            "net": "/ui_in5",
+            "x_tl": 24.425,
+            "y_tl": 32.5,
+            "x_bl": 24.425,
+            "y_bl": 47.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R45",
+            "net": "GND",
+            "x_tl": 62.425,
+            "y_tl": 48.75,
+            "x_bl": 62.425,
+            "y_bl": 31.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L46",
+            "net": "/T",
+            "x_tl": 28.025,
+            "y_tl": 32.5,
+            "x_bl": 28.025,
+            "y_bl": 47.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R46",
+            "net": "ctrl_ena",
+            "x_tl": 66.025,
+            "y_tl": 48.75,
+            "x_bl": 66.025,
+            "y_bl": 31.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L47",
+            "net": "/ui_in6",
+            "x_tl": 24.425,
+            "y_tl": 33.0,
+            "x_bl": 24.425,
+            "y_bl": 47.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R47",
+            "net": "ctrl_sel_inc",
+            "x_tl": 62.425,
+            "y_tl": 49.25,
+            "x_bl": 62.425,
+            "y_bl": 30.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L48",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 33.0,
+            "x_bl": 28.025,
+            "y_bl": 47.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R48",
+            "net": "GND",
+            "x_tl": 66.025,
+            "y_tl": 49.25,
+            "x_bl": 66.025,
+            "y_bl": 30.75,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L49",
+            "net": "/ui_in7",
+            "x_tl": 24.425,
+            "y_tl": 33.5,
+            "x_bl": 24.425,
+            "y_bl": 46.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R49",
+            "net": "",
+            "x_tl": 62.425,
+            "y_tl": 49.75,
+            "x_bl": 62.425,
+            "y_bl": 30.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L50",
+            "net": "/U",
+            "x_tl": 28.025,
+            "y_tl": 33.5,
+            "x_bl": 28.025,
+            "y_bl": 46.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "R50",
+            "net": "",
+            "x_tl": 66.025,
+            "y_tl": 49.75,
+            "x_bl": 66.025,
+            "y_bl": 30.25,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L51",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 34.0,
+            "x_bl": 24.425,
+            "y_bl": 46.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L52",
+            "net": "/V",
+            "x_tl": 28.025,
+            "y_tl": 34.0,
+            "x_bl": 28.025,
+            "y_bl": 46.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L53",
+            "net": "~{project_rst}",
+            "x_tl": 24.425,
+            "y_tl": 34.5,
+            "x_bl": 24.425,
+            "y_bl": 45.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L54",
+            "net": "/W",
+            "x_tl": 28.025,
+            "y_tl": 34.5,
+            "x_bl": 28.025,
+            "y_bl": 45.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L55",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 35.0,
+            "x_bl": 24.425,
+            "y_bl": 45.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L56",
+            "net": "GND",
+            "x_tl": 28.025,
+            "y_tl": 35.0,
+            "x_bl": 28.025,
+            "y_bl": 45.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L57",
+            "net": "project_clk",
+            "x_tl": 24.425,
+            "y_tl": 35.5,
+            "x_bl": 24.425,
+            "y_bl": 44.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L58",
+            "net": "/X",
+            "x_tl": 28.025,
+            "y_tl": 35.5,
+            "x_bl": 28.025,
+            "y_bl": 44.5,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L59",
+            "net": "GND",
+            "x_tl": 24.425,
+            "y_tl": 36.0,
+            "x_bl": 24.425,
+            "y_bl": 44.0,
+            "type": "smd",
+            "drill_mm": null
+          },
+          {
+            "pin": "L60",
+            "net": "",
+            "x_tl": 28.025,
+            "y_tl": 36.0,
+            "x_bl": 28.025,
+            "y_bl": 44.0,
+            "type": "smd",
+            "drill_mm": null
+          }
+        ]
+      },
+      "J6": {
+        "designator": "J6",
+        "role": "Bottom-center 1x3 BIDIR extension (uio[0..2])",
+        "value": "Conn_01x03",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          56.18,
+          78.04
+        ],
+        "origin_bl": [
+          56.18,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 3,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uio0",
+            "x_tl": 56.18,
+            "y_tl": 78.04,
+            "x_bl": 56.18,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uio1",
+            "x_tl": 53.64,
+            "y_tl": 78.04,
+            "x_bl": 53.64,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uio2",
+            "x_tl": 51.1,
+            "y_tl": 78.04,
+            "x_bl": 51.1,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J7": {
+        "designator": "J7",
+        "role": "Right-edge 1x2 RP2350B RUN / Reset header (v3.3 equivalent: J8)",
+        "value": "Conn_01x02",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          83.0,
+          73.395
+        ],
+        "origin_bl": [
+          83.0,
+          6.605
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": 2.54,
+        "pin_count": 2,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 73.395,
+            "x_bl": 83.0,
+            "y_bl": 6.605,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/RUN",
+            "x_tl": 83.0,
+            "y_tl": 70.855,
+            "x_bl": 83.0,
+            "y_bl": 9.145,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J8": {
+        "designator": "J8",
+        "role": "Right-edge 1x16 Project MUX, Power, Reserved (v3.3 equivalent: J7)",
+        "value": "Conn_01x16",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          83.0,
+          65.78
+        ],
+        "origin_bl": [
+          83.0,
+          14.22
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": 2.54,
+        "pin_count": 16,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 65.78,
+            "x_bl": 83.0,
+            "y_bl": 14.22,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "+3V3",
+            "x_tl": 83.0,
+            "y_tl": 63.24,
+            "x_bl": 83.0,
+            "y_bl": 16.76,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 60.7,
+            "x_bl": 83.0,
+            "y_bl": 19.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "ctrl_sel_inc",
+            "x_tl": 83.0,
+            "y_tl": 58.16,
+            "x_bl": 83.0,
+            "y_bl": 21.84,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "ctrl_ena",
+            "x_tl": 83.0,
+            "y_tl": 55.62,
+            "x_bl": 83.0,
+            "y_bl": 24.38,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "~{ctrl_sel_rst}",
+            "x_tl": 83.0,
+            "y_tl": 53.08,
+            "x_bl": 83.0,
+            "y_bl": 26.92,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 50.54,
+            "x_bl": 83.0,
+            "y_bl": 29.46,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "res0",
+            "x_tl": 83.0,
+            "y_tl": 48.0,
+            "x_bl": 83.0,
+            "y_bl": 32.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "res1",
+            "x_tl": 83.0,
+            "y_tl": 45.46,
+            "x_bl": 83.0,
+            "y_bl": 34.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "res2",
+            "x_tl": 83.0,
+            "y_tl": 42.92,
+            "x_bl": 83.0,
+            "y_bl": 37.08,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "res3",
+            "x_tl": 83.0,
+            "y_tl": 40.38,
+            "x_bl": 83.0,
+            "y_bl": 39.62,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "res4",
+            "x_tl": 83.0,
+            "y_tl": 37.84,
+            "x_bl": 83.0,
+            "y_bl": 42.16,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "13",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 35.3,
+            "x_bl": 83.0,
+            "y_bl": 44.7,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "14",
+            "net": "+3V3",
+            "x_tl": 83.0,
+            "y_tl": 32.76,
+            "x_bl": 83.0,
+            "y_bl": 47.24,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "15",
+            "net": "GND",
+            "x_tl": 83.0,
+            "y_tl": 30.22,
+            "x_bl": 83.0,
+            "y_bl": 49.78,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "16",
+            "net": "VBUS",
+            "x_tl": 83.0,
+            "y_tl": 27.68,
+            "x_bl": 83.0,
+            "y_bl": 52.32,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J9": {
+        "designator": "J9",
+        "role": "Bottom-left-center 1x3 uio3, ~project_rst, ext_project_clk",
+        "value": "Conn_01x03",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          33.32,
+          78.04
+        ],
+        "origin_bl": [
+          33.32,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 3,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uio3",
+            "x_tl": 33.32,
+            "y_tl": 78.04,
+            "x_bl": 33.32,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "~{project_rst}",
+            "x_tl": 30.78,
+            "y_tl": 78.04,
+            "x_bl": 30.78,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "Net-(J9-Pin_3)",
+            "x_tl": 28.24,
+            "y_tl": 78.04,
+            "x_bl": 28.24,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J10": {
+        "designator": "J10",
+        "role": "Bottom-left 1x4 INPUT extension (ui_in[0..3])",
+        "value": "Conn_01x04",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          10.46,
+          78.04
+        ],
+        "origin_bl": [
+          10.46,
+          1.96
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 4,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "ui_in0",
+            "x_tl": 10.46,
+            "y_tl": 78.04,
+            "x_bl": 10.46,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "ui_in1",
+            "x_tl": 7.92,
+            "y_tl": 78.04,
+            "x_bl": 7.92,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "ui_in2",
+            "x_tl": 5.38,
+            "y_tl": 78.04,
+            "x_bl": 5.38,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "ui_in3",
+            "x_tl": 2.84,
+            "y_tl": 78.04,
+            "x_bl": 2.84,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J11": {
+        "designator": "J11",
+        "role": "Bottom-left 2x6 INPUT PMOD socket (v3.3 equivalent: J14)",
+        "value": "613012243121",
+        "footprint": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in v3.2 BOM",
+        "origin_tl": [
+          25.7,
+          75.5
+        ],
+        "origin_bl": [
+          25.7,
+          4.5
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "ui_in0",
+            "x_tl": 25.7,
+            "y_tl": 75.5,
+            "x_bl": 25.7,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "ui_in1",
+            "x_tl": 23.16,
+            "y_tl": 75.5,
+            "x_bl": 23.16,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "ui_in2",
+            "x_tl": 20.62,
+            "y_tl": 75.5,
+            "x_bl": 20.62,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "ui_in3",
+            "x_tl": 18.08,
+            "y_tl": 75.5,
+            "x_bl": 18.08,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "GND",
+            "x_tl": 15.54,
+            "y_tl": 75.5,
+            "x_bl": 15.54,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "+3V3",
+            "x_tl": 13.0,
+            "y_tl": 75.5,
+            "x_bl": 13.0,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/ui_in4",
+            "x_tl": 25.7,
+            "y_tl": 78.04,
+            "x_bl": 25.7,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/ui_in5",
+            "x_tl": 23.16,
+            "y_tl": 78.04,
+            "x_bl": 23.16,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "/ui_in6",
+            "x_tl": 20.62,
+            "y_tl": 78.04,
+            "x_bl": 20.62,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/ui_in7",
+            "x_tl": 18.08,
+            "y_tl": 78.04,
+            "x_bl": 18.08,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "GND",
+            "x_tl": 15.54,
+            "y_tl": 78.04,
+            "x_bl": 15.54,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "+3V3",
+            "x_tl": 13.0,
+            "y_tl": 78.04,
+            "x_bl": 13.0,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J12": {
+        "designator": "J12",
+        "role": "Bottom-center 2x6 BIDIR PMOD socket (v3.3 equivalent: J15)",
+        "value": "613012243121",
+        "footprint": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in v3.2 BOM",
+        "origin_tl": [
+          48.56,
+          75.5
+        ],
+        "origin_bl": [
+          48.56,
+          4.5
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uio0",
+            "x_tl": 48.56,
+            "y_tl": 75.5,
+            "x_bl": 48.56,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uio1",
+            "x_tl": 46.02,
+            "y_tl": 75.5,
+            "x_bl": 46.02,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uio2",
+            "x_tl": 43.48,
+            "y_tl": 75.5,
+            "x_bl": 43.48,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "uio3",
+            "x_tl": 40.94,
+            "y_tl": 75.5,
+            "x_bl": 40.94,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "GND",
+            "x_tl": 38.4,
+            "y_tl": 75.5,
+            "x_bl": 38.4,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "+3V3",
+            "x_tl": 35.86,
+            "y_tl": 75.5,
+            "x_bl": 35.86,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/uio4",
+            "x_tl": 48.56,
+            "y_tl": 78.04,
+            "x_bl": 48.56,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/uio5",
+            "x_tl": 46.02,
+            "y_tl": 78.04,
+            "x_bl": 46.02,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "/uio6",
+            "x_tl": 43.48,
+            "y_tl": 78.04,
+            "x_bl": 43.48,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/uio7",
+            "x_tl": 40.94,
+            "y_tl": 78.04,
+            "x_bl": 40.94,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "GND",
+            "x_tl": 38.4,
+            "y_tl": 78.04,
+            "x_bl": 38.4,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "+3V3",
+            "x_tl": 35.86,
+            "y_tl": 78.04,
+            "x_bl": 35.86,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J13": {
+        "designator": "J13",
+        "role": "Bottom-right 2x6 OUTPUT PMOD socket (v3.3 equivalent: J16)",
+        "value": "613012243121",
+        "footprint": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+        "layer": "F.Cu",
+        "kicad_dnp": false,
+        "kit_population_note": "SMT populated in v3.2 BOM",
+        "origin_tl": [
+          71.42,
+          75.5
+        ],
+        "origin_bl": [
+          71.42,
+          4.5
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "uo_out0",
+            "x_tl": 71.42,
+            "y_tl": 75.5,
+            "x_bl": 71.42,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "uo_out1",
+            "x_tl": 68.88,
+            "y_tl": 75.5,
+            "x_bl": 68.88,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "uo_out2",
+            "x_tl": 66.34,
+            "y_tl": 75.5,
+            "x_bl": 66.34,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "uo_out3",
+            "x_tl": 63.8,
+            "y_tl": 75.5,
+            "x_bl": 63.8,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "GND",
+            "x_tl": 61.26,
+            "y_tl": 75.5,
+            "x_bl": 61.26,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "+3V3",
+            "x_tl": 58.72,
+            "y_tl": 75.5,
+            "x_bl": 58.72,
+            "y_bl": 4.5,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/uo_out4",
+            "x_tl": 71.42,
+            "y_tl": 78.04,
+            "x_bl": 71.42,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/uo_out5",
+            "x_tl": 68.88,
+            "y_tl": 78.04,
+            "x_bl": 68.88,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "/uo_out6",
+            "x_tl": 66.34,
+            "y_tl": 78.04,
+            "x_bl": 66.34,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/uo_out7",
+            "x_tl": 63.8,
+            "y_tl": 78.04,
+            "x_bl": 63.8,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "GND",
+            "x_tl": 61.26,
+            "y_tl": 78.04,
+            "x_bl": 61.26,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "+3V3",
+            "x_tl": 58.72,
+            "y_tl": 78.04,
+            "x_bl": 58.72,
+            "y_bl": 1.96,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J14": {
+        "designator": "J14",
+        "role": "Top-edge 2x16 ANALOG breakout header (v3.3 equivalent: J13)",
+        "value": "Conn_02x16_Odd_Even",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          25.2,
+          5.0
+        ],
+        "origin_bl": [
+          25.2,
+          75.0
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 32,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 25.2,
+            "y_tl": 5.0,
+            "x_bl": 25.2,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/A",
+            "x_tl": 25.2,
+            "y_tl": 2.46,
+            "x_bl": 25.2,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "/B",
+            "x_tl": 27.74,
+            "y_tl": 5.0,
+            "x_bl": 27.74,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "/C",
+            "x_tl": 27.74,
+            "y_tl": 2.46,
+            "x_bl": 27.74,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "/D",
+            "x_tl": 30.28,
+            "y_tl": 5.0,
+            "x_bl": 30.28,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "GND",
+            "x_tl": 30.28,
+            "y_tl": 2.46,
+            "x_bl": 30.28,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/F",
+            "x_tl": 32.82,
+            "y_tl": 5.0,
+            "x_bl": 32.82,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/E",
+            "x_tl": 32.82,
+            "y_tl": 2.46,
+            "x_bl": 32.82,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "GND",
+            "x_tl": 35.36,
+            "y_tl": 5.0,
+            "x_bl": 35.36,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "/G",
+            "x_tl": 35.36,
+            "y_tl": 2.46,
+            "x_bl": 35.36,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "/H",
+            "x_tl": 37.9,
+            "y_tl": 5.0,
+            "x_bl": 37.9,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "/J",
+            "x_tl": 37.9,
+            "y_tl": 2.46,
+            "x_bl": 37.9,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "13",
+            "net": "/K",
+            "x_tl": 40.44,
+            "y_tl": 5.0,
+            "x_bl": 40.44,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "14",
+            "net": "GND",
+            "x_tl": 40.44,
+            "y_tl": 2.46,
+            "x_bl": 40.44,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "15",
+            "net": "/M",
+            "x_tl": 42.98,
+            "y_tl": 5.0,
+            "x_bl": 42.98,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "16",
+            "net": "/L",
+            "x_tl": 42.98,
+            "y_tl": 2.46,
+            "x_bl": 42.98,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "17",
+            "net": "GND",
+            "x_tl": 45.52,
+            "y_tl": 5.0,
+            "x_bl": 45.52,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "18",
+            "net": "/N",
+            "x_tl": 45.52,
+            "y_tl": 2.46,
+            "x_bl": 45.52,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "19",
+            "net": "/P",
+            "x_tl": 48.06,
+            "y_tl": 5.0,
+            "x_bl": 48.06,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "20",
+            "net": "/Q",
+            "x_tl": 48.06,
+            "y_tl": 2.46,
+            "x_bl": 48.06,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "21",
+            "net": "/R",
+            "x_tl": 50.6,
+            "y_tl": 5.0,
+            "x_bl": 50.6,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "22",
+            "net": "GND",
+            "x_tl": 50.6,
+            "y_tl": 2.46,
+            "x_bl": 50.6,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "23",
+            "net": "/T",
+            "x_tl": 53.14,
+            "y_tl": 5.0,
+            "x_bl": 53.14,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "24",
+            "net": "/S",
+            "x_tl": 53.14,
+            "y_tl": 2.46,
+            "x_bl": 53.14,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "25",
+            "net": "GND",
+            "x_tl": 55.68,
+            "y_tl": 5.0,
+            "x_bl": 55.68,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "26",
+            "net": "/U",
+            "x_tl": 55.68,
+            "y_tl": 2.46,
+            "x_bl": 55.68,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "27",
+            "net": "/V",
+            "x_tl": 58.22,
+            "y_tl": 5.0,
+            "x_bl": 58.22,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "28",
+            "net": "/W",
+            "x_tl": 58.22,
+            "y_tl": 2.46,
+            "x_bl": 58.22,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "29",
+            "net": "/X",
+            "x_tl": 60.76,
+            "y_tl": 5.0,
+            "x_bl": 60.76,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "30",
+            "net": "GND",
+            "x_tl": 60.76,
+            "y_tl": 2.46,
+            "x_bl": 60.76,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "31",
+            "net": "GND",
+            "x_tl": 63.3,
+            "y_tl": 5.0,
+            "x_bl": 63.3,
+            "y_bl": 75.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "32",
+            "net": "+3V3",
+            "x_tl": 63.3,
+            "y_tl": 2.46,
+            "x_bl": 63.3,
+            "y_bl": 77.54,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "J16": {
+        "designator": "J16",
+        "role": "Middle-right 2x5 RP2350B ADC header (v3.3 equivalent: J12)",
+        "value": "Conn_02x05_Odd_Even",
+        "footprint": "Connector_PinSocket_2.54mm:PinSocket_2x05_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "KiCad DNP in v3.2 BOM",
+        "origin_tl": [
+          74.88,
+          42.9
+        ],
+        "origin_bl": [
+          74.88,
+          37.1
+        ],
+        "rotation_deg": 180.0,
+        "pitch_mm": 2.54,
+        "pin_count": 10,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 74.88,
+            "y_tl": 42.9,
+            "x_bl": 74.88,
+            "y_bl": 37.1,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "GND",
+            "x_tl": 77.42,
+            "y_tl": 42.9,
+            "x_bl": 77.42,
+            "y_bl": 37.1,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "/ADC1",
+            "x_tl": 74.88,
+            "y_tl": 40.36,
+            "x_bl": 74.88,
+            "y_bl": 39.64,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "/ADC2",
+            "x_tl": 77.42,
+            "y_tl": 40.36,
+            "x_bl": 77.42,
+            "y_bl": 39.64,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "/ADC3",
+            "x_tl": 74.88,
+            "y_tl": 37.82,
+            "x_bl": 74.88,
+            "y_bl": 42.18,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "GND",
+            "x_tl": 77.42,
+            "y_tl": 37.82,
+            "x_bl": 77.42,
+            "y_bl": 42.18,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "/ADC5",
+            "x_tl": 74.88,
+            "y_tl": 35.28,
+            "x_bl": 74.88,
+            "y_bl": 44.72,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "/ADC4",
+            "x_tl": 77.42,
+            "y_tl": 35.28,
+            "x_bl": 77.42,
+            "y_bl": 44.72,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "GND",
+            "x_tl": 74.88,
+            "y_tl": 32.74,
+            "x_bl": 74.88,
+            "y_bl": 47.26,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "+3V3",
+            "x_tl": 77.42,
+            "y_tl": 32.74,
+            "x_bl": 77.42,
+            "y_bl": 47.26,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      }
+    },
+    "breakout_1x12_headers": {
+      "SKY130_J2": {
+        "designator": "J2",
+        "role": "SKY130 Breakout local 1x12 Power & MUX header (breakout-sky-qfn)",
+        "value": "Conn_01x12",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "Optional 1x12 2.54 mm header exposing VCCD (1.8V), VDDA, VDD_IO, and MUX lines",
+        "origin_tl": [
+          12.5,
+          4.0
+        ],
+        "origin_bl": [
+          12.5,
+          46.0
+        ],
+        "rotation_deg": 90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 12.5,
+            "y_tl": 4.0,
+            "x_bl": 12.5,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/c_ena",
+            "x_tl": 15.04,
+            "y_tl": 4.0,
+            "x_bl": 15.04,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "/hd_c_rst_n",
+            "x_tl": 17.58,
+            "y_tl": 4.0,
+            "x_bl": 17.58,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "/c_sel_inc",
+            "x_tl": 20.12,
+            "y_tl": 4.0,
+            "x_bl": 20.12,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "VCC_{REG}",
+            "x_tl": 22.66,
+            "y_tl": 4.0,
+            "x_bl": 22.66,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "VCCD",
+            "x_tl": 25.2,
+            "y_tl": 4.0,
+            "x_bl": 25.2,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "GND",
+            "x_tl": 27.74,
+            "y_tl": 4.0,
+            "x_bl": 27.74,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "VDD_{REG}",
+            "x_tl": 30.28,
+            "y_tl": 4.0,
+            "x_bl": 30.28,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "VDD_{IO}",
+            "x_tl": 32.82,
+            "y_tl": 4.0,
+            "x_bl": 32.82,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "GND",
+            "x_tl": 35.36,
+            "y_tl": 4.0,
+            "x_bl": 35.36,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "VDD_{REG}",
+            "x_tl": 37.9,
+            "y_tl": 4.0,
+            "x_bl": 37.9,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "VDDA",
+            "x_tl": 40.44,
+            "y_tl": 4.0,
+            "x_bl": 40.44,
+            "y_bl": 46.0,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      },
+      "IHP_J1": {
+        "designator": "J1",
+        "role": "IHP Breakout local 1x12 Power & MUX header (breakout-ihp-qfn)",
+        "value": "Conn_01x12",
+        "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+        "layer": "F.Cu",
+        "kicad_dnp": true,
+        "kit_population_note": "Optional 1x12 2.54 mm header exposing VDD_CORE (1.2V), VAA, VDD_IO, and MUX lines",
+        "origin_tl": [
+          40.2,
+          3.7
+        ],
+        "origin_bl": [
+          40.2,
+          46.3
+        ],
+        "rotation_deg": -90.0,
+        "pitch_mm": 2.54,
+        "pin_count": 12,
+        "pins": [
+          {
+            "pin": "1",
+            "net": "GND",
+            "x_tl": 40.2,
+            "y_tl": 3.7,
+            "x_bl": 40.2,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "2",
+            "net": "/increment",
+            "x_tl": 37.66,
+            "y_tl": 3.7,
+            "x_bl": 37.66,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "3",
+            "net": "/rst_n",
+            "x_tl": 35.12,
+            "y_tl": 3.7,
+            "x_bl": 35.12,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "4",
+            "net": "/enable",
+            "x_tl": 32.58,
+            "y_tl": 3.7,
+            "x_bl": 32.58,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "5",
+            "net": "VIO_{REG}",
+            "x_tl": 30.04,
+            "y_tl": 3.7,
+            "x_bl": 30.04,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "6",
+            "net": "VAA",
+            "x_tl": 27.5,
+            "y_tl": 3.7,
+            "x_bl": 27.5,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "7",
+            "net": "GND",
+            "x_tl": 24.96,
+            "y_tl": 3.7,
+            "x_bl": 24.96,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "8",
+            "net": "VCORE_{REG}",
+            "x_tl": 22.42,
+            "y_tl": 3.7,
+            "x_bl": 22.42,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "9",
+            "net": "VDD_{CORE}",
+            "x_tl": 19.88,
+            "y_tl": 3.7,
+            "x_bl": 19.88,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "10",
+            "net": "GND",
+            "x_tl": 17.34,
+            "y_tl": 3.7,
+            "x_bl": 17.34,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "11",
+            "net": "VIO_{REG}",
+            "x_tl": 14.8,
+            "y_tl": 3.7,
+            "x_bl": 14.8,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          },
+          {
+            "pin": "12",
+            "net": "VDD_{IO}",
+            "x_tl": 12.26,
+            "y_tl": 3.7,
+            "x_bl": 12.26,
+            "y_bl": 46.3,
+            "type": "thru_hole",
+            "drill_mm": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "bottom_strip_32pin_v3p3": [
+    {
+      "x_bl": 2.84,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J10",
+      "pin": "4",
+      "net": "ui_in3",
+      "strip_index": 1
+    },
+    {
+      "x_bl": 5.38,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J10",
+      "pin": "3",
+      "net": "ui_in2",
+      "strip_index": 2
+    },
+    {
+      "x_bl": 7.92,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J10",
+      "pin": "2",
+      "net": "ui_in1",
+      "strip_index": 3
+    },
+    {
+      "x_bl": 10.46,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J10",
+      "pin": "1",
+      "net": "ui_in0",
+      "strip_index": 4
+    },
+    {
+      "x_bl": 13.0,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J14",
+      "pin": "12",
+      "net": "+3V3",
+      "strip_index": 5
+    },
+    {
+      "x_bl": 15.54,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J14",
+      "pin": "11",
+      "net": "GND",
+      "strip_index": 6
+    },
+    {
+      "x_bl": 18.08,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J14",
+      "pin": "10",
+      "net": "/ui_in7",
+      "strip_index": 7
+    },
+    {
+      "x_bl": 20.62,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J14",
+      "pin": "9",
+      "net": "/ui_in6",
+      "strip_index": 8
+    },
+    {
+      "x_bl": 23.16,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J14",
+      "pin": "8",
+      "net": "/ui_in5",
+      "strip_index": 9
+    },
+    {
+      "x_bl": 25.7,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J14",
+      "pin": "7",
+      "net": "/ui_in4",
+      "strip_index": 10
+    },
+    {
+      "x_bl": 28.24,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J9",
+      "pin": "3",
+      "net": "ext_project_clk",
+      "strip_index": 11
+    },
+    {
+      "x_bl": 30.78,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J9",
+      "pin": "2",
+      "net": "~{project_rst}",
+      "strip_index": 12
+    },
+    {
+      "x_bl": 33.32,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J9",
+      "pin": "1",
+      "net": "uio3",
+      "strip_index": 13
+    },
+    {
+      "x_bl": 35.86,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J15",
+      "pin": "12",
+      "net": "+3V3",
+      "strip_index": 14
+    },
+    {
+      "x_bl": 38.4,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J15",
+      "pin": "11",
+      "net": "GND",
+      "strip_index": 15
+    },
+    {
+      "x_bl": 40.94,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J15",
+      "pin": "10",
+      "net": "/uio7",
+      "strip_index": 16
+    },
+    {
+      "x_bl": 43.48,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J15",
+      "pin": "9",
+      "net": "/uio6",
+      "strip_index": 17
+    },
+    {
+      "x_bl": 46.02,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J15",
+      "pin": "8",
+      "net": "/uio5",
+      "strip_index": 18
+    },
+    {
+      "x_bl": 48.56,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J15",
+      "pin": "7",
+      "net": "/uio4",
+      "strip_index": 19
+    },
+    {
+      "x_bl": 51.1,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J6",
+      "pin": "3",
+      "net": "uio2",
+      "strip_index": 20
+    },
+    {
+      "x_bl": 53.64,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J6",
+      "pin": "2",
+      "net": "uio1",
+      "strip_index": 21
+    },
+    {
+      "x_bl": 56.18,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J6",
+      "pin": "1",
+      "net": "uio0",
+      "strip_index": 22
+    },
+    {
+      "x_bl": 58.72,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J16",
+      "pin": "12",
+      "net": "+3V3",
+      "strip_index": 23
+    },
+    {
+      "x_bl": 61.26,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J16",
+      "pin": "11",
+      "net": "GND",
+      "strip_index": 24
+    },
+    {
+      "x_bl": 63.8,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J16",
+      "pin": "10",
+      "net": "/uo_out7",
+      "strip_index": 25
+    },
+    {
+      "x_bl": 66.34,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J16",
+      "pin": "9",
+      "net": "/uo_out6",
+      "strip_index": 26
+    },
+    {
+      "x_bl": 68.88,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J16",
+      "pin": "8",
+      "net": "/uo_out5",
+      "strip_index": 27
+    },
+    {
+      "x_bl": 71.42,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J16",
+      "pin": "7",
+      "net": "/uo_out4",
+      "strip_index": 28
+    },
+    {
+      "x_bl": 73.96,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J4",
+      "pin": "4",
+      "net": "uo_out3",
+      "strip_index": 29
+    },
+    {
+      "x_bl": 76.5,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J4",
+      "pin": "3",
+      "net": "uo_out2",
+      "strip_index": 30
+    },
+    {
+      "x_bl": 79.04,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J4",
+      "pin": "2",
+      "net": "uo_out1",
+      "strip_index": 31
+    },
+    {
+      "x_bl": 81.58,
+      "y_bl": 1.96,
+      "y_tl": 83.04,
+      "v3p3_ref": "J4",
+      "pin": "1",
+      "net": "uo_out0",
+      "strip_index": 32
+    }
+  ],
+  "analog_cross_pdk_map": {
+    "j13_pins": [
+      {
+        "j13_pin": 1,
+        "j14_v3p2_pin": 1,
+        "row": "inner_bottom",
+        "x_bl": 25.2,
+        "y_bl": 79.0,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 2,
+        "j14_v3p2_pin": 2,
+        "row": "outer_top",
+        "x_bl": 25.2,
+        "y_bl": 81.54,
+        "net": "/A",
+        "df12_pin": "L2",
+        "v3p3_esd": "D8 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "/an0"
+      },
+      {
+        "j13_pin": 3,
+        "j14_v3p2_pin": 3,
+        "row": "inner_bottom",
+        "x_bl": 27.74,
+        "y_bl": 79.0,
+        "net": "/B",
+        "df12_pin": "L4",
+        "v3p3_esd": "D12 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "/an0",
+        "gf180_breakout": "/an1"
+      },
+      {
+        "j13_pin": 4,
+        "j14_v3p2_pin": 4,
+        "row": "outer_top",
+        "x_bl": 27.74,
+        "y_bl": 81.54,
+        "net": "/C",
+        "df12_pin": "L6",
+        "v3p3_esd": "D16 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an0",
+        "ihp_breakout": "/an1",
+        "gf180_breakout": "/an2"
+      },
+      {
+        "j13_pin": 5,
+        "j14_v3p2_pin": 5,
+        "row": "inner_bottom",
+        "x_bl": 30.28,
+        "y_bl": 79.0,
+        "net": "/D",
+        "df12_pin": "L10",
+        "v3p3_esd": "D20 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an1",
+        "ihp_breakout": "/an2",
+        "gf180_breakout": "/an3"
+      },
+      {
+        "j13_pin": 6,
+        "j14_v3p2_pin": 6,
+        "row": "outer_top",
+        "x_bl": 30.28,
+        "y_bl": 81.54,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 7,
+        "j14_v3p2_pin": 7,
+        "row": "inner_bottom",
+        "x_bl": 32.82,
+        "y_bl": 79.0,
+        "net": "/F",
+        "df12_pin": "L14",
+        "v3p3_esd": "D26 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an2",
+        "ihp_breakout": "/an3",
+        "gf180_breakout": "/an5"
+      },
+      {
+        "j13_pin": 8,
+        "j14_v3p2_pin": 8,
+        "row": "outer_top",
+        "x_bl": 32.82,
+        "y_bl": 81.54,
+        "net": "/E",
+        "df12_pin": "L12",
+        "v3p3_esd": "D24 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "/an4"
+      },
+      {
+        "j13_pin": 9,
+        "j14_v3p2_pin": 9,
+        "row": "inner_bottom",
+        "x_bl": 35.36,
+        "y_bl": 79.0,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 10,
+        "j14_v3p2_pin": 10,
+        "row": "outer_top",
+        "x_bl": 35.36,
+        "y_bl": 81.54,
+        "net": "/G",
+        "df12_pin": "L18",
+        "v3p3_esd": "D9 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an3",
+        "ihp_breakout": "/an4",
+        "gf180_breakout": "/an6"
+      },
+      {
+        "j13_pin": 11,
+        "j14_v3p2_pin": 11,
+        "row": "inner_bottom",
+        "x_bl": 37.9,
+        "y_bl": 79.0,
+        "net": "/H",
+        "df12_pin": "L20",
+        "v3p3_esd": "D13 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "/an7"
+      },
+      {
+        "j13_pin": 12,
+        "j14_v3p2_pin": 12,
+        "row": "outer_top",
+        "x_bl": 37.9,
+        "y_bl": 81.54,
+        "net": "/J",
+        "df12_pin": "L22",
+        "v3p3_esd": "D17 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an4",
+        "ihp_breakout": "/an5",
+        "gf180_breakout": "/an8"
+      },
+      {
+        "j13_pin": 13,
+        "j14_v3p2_pin": 13,
+        "row": "inner_bottom",
+        "x_bl": 40.44,
+        "y_bl": 79.0,
+        "net": "/K",
+        "df12_pin": "L26",
+        "v3p3_esd": "D21 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an5",
+        "ihp_breakout": "/an6",
+        "gf180_breakout": "/an9"
+      },
+      {
+        "j13_pin": 14,
+        "j14_v3p2_pin": 14,
+        "row": "outer_top",
+        "x_bl": 40.44,
+        "y_bl": 81.54,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 15,
+        "j14_v3p2_pin": 15,
+        "row": "inner_bottom",
+        "x_bl": 42.98,
+        "y_bl": 79.0,
+        "net": "/M",
+        "df12_pin": "L30",
+        "v3p3_esd": "D27 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "/an11"
+      },
+      {
+        "j13_pin": 16,
+        "j14_v3p2_pin": 16,
+        "row": "outer_top",
+        "x_bl": 42.98,
+        "y_bl": 81.54,
+        "net": "/L",
+        "df12_pin": "L28",
+        "v3p3_esd": "D25 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "/an7",
+        "gf180_breakout": "/an10"
+      },
+      {
+        "j13_pin": 17,
+        "j14_v3p2_pin": 17,
+        "row": "inner_bottom",
+        "x_bl": 45.52,
+        "y_bl": 79.0,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 18,
+        "j14_v3p2_pin": 18,
+        "row": "outer_top",
+        "x_bl": 45.52,
+        "y_bl": 81.54,
+        "net": "/N",
+        "df12_pin": "L34",
+        "v3p3_esd": "D6 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "/an8",
+        "gf180_breakout": "/an12"
+      },
+      {
+        "j13_pin": 19,
+        "j14_v3p2_pin": 19,
+        "row": "inner_bottom",
+        "x_bl": 48.06,
+        "y_bl": 79.0,
+        "net": "/P",
+        "df12_pin": "L36",
+        "v3p3_esd": "D10 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "/an13"
+      },
+      {
+        "j13_pin": 20,
+        "j14_v3p2_pin": 20,
+        "row": "outer_top",
+        "x_bl": 48.06,
+        "y_bl": 81.54,
+        "net": "/Q",
+        "df12_pin": "L38",
+        "v3p3_esd": "D14 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an11",
+        "ihp_breakout": "/an9",
+        "gf180_breakout": "/an14"
+      },
+      {
+        "j13_pin": 21,
+        "j14_v3p2_pin": 21,
+        "row": "inner_bottom",
+        "x_bl": 50.6,
+        "y_bl": 79.0,
+        "net": "/R",
+        "df12_pin": "L42",
+        "v3p3_esd": "D18 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an10",
+        "ihp_breakout": "/an10",
+        "gf180_breakout": "/an15"
+      },
+      {
+        "j13_pin": 22,
+        "j14_v3p2_pin": 22,
+        "row": "outer_top",
+        "x_bl": 50.6,
+        "y_bl": 81.54,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 23,
+        "j14_v3p2_pin": 23,
+        "row": "inner_bottom",
+        "x_bl": 53.14,
+        "y_bl": 79.0,
+        "net": "/T",
+        "df12_pin": "L46",
+        "v3p3_esd": "D7 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an9",
+        "ihp_breakout": "/an11",
+        "gf180_breakout": "/an17"
+      },
+      {
+        "j13_pin": 24,
+        "j14_v3p2_pin": 24,
+        "row": "outer_top",
+        "x_bl": 53.14,
+        "y_bl": 81.54,
+        "net": "/S",
+        "df12_pin": "L44",
+        "v3p3_esd": "D22 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/res_an16",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "/an16"
+      },
+      {
+        "j13_pin": 25,
+        "j14_v3p2_pin": 25,
+        "row": "inner_bottom",
+        "x_bl": 55.68,
+        "y_bl": 79.0,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 26,
+        "j14_v3p2_pin": 26,
+        "row": "outer_top",
+        "x_bl": 55.68,
+        "y_bl": 81.54,
+        "net": "/U",
+        "df12_pin": "L50",
+        "v3p3_esd": "D11 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an8",
+        "ihp_breakout": "/an12",
+        "gf180_breakout": "/an18"
+      },
+      {
+        "j13_pin": 27,
+        "j14_v3p2_pin": 27,
+        "row": "inner_bottom",
+        "x_bl": 58.22,
+        "y_bl": 79.0,
+        "net": "/V",
+        "df12_pin": "L52",
+        "v3p3_esd": "D15 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/res_an19",
+        "ihp_breakout": "/an13",
+        "gf180_breakout": "/an19"
+      },
+      {
+        "j13_pin": 28,
+        "j14_v3p2_pin": 28,
+        "row": "outer_top",
+        "x_bl": 58.22,
+        "y_bl": 81.54,
+        "net": "/W",
+        "df12_pin": "L54",
+        "v3p3_esd": "D19 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an7",
+        "ihp_breakout": "/an14",
+        "gf180_breakout": "/an20"
+      },
+      {
+        "j13_pin": 29,
+        "j14_v3p2_pin": 29,
+        "row": "inner_bottom",
+        "x_bl": 60.76,
+        "y_bl": 79.0,
+        "net": "/X",
+        "df12_pin": "L58",
+        "v3p3_esd": "D23 (SP3022-01ETG-MS)",
+        "v3p2_pulldown": "10M to GND",
+        "sky130_breakout": "/an6",
+        "ihp_breakout": "/an15",
+        "gf180_breakout": "/an21"
+      },
+      {
+        "j13_pin": 30,
+        "j14_v3p2_pin": 30,
+        "row": "outer_top",
+        "x_bl": 60.76,
+        "y_bl": 81.54,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 31,
+        "j14_v3p2_pin": 31,
+        "row": "inner_bottom",
+        "x_bl": 63.3,
+        "y_bl": 79.0,
+        "net": "GND",
+        "df12_pin": "L59 (GND)",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "GND",
+        "ihp_breakout": "GND",
+        "gf180_breakout": "GND"
+      },
+      {
+        "j13_pin": 32,
+        "j14_v3p2_pin": 32,
+        "row": "outer_top",
+        "x_bl": 63.3,
+        "y_bl": 81.54,
+        "net": "+3V3",
+        "df12_pin": "L1",
+        "v3p3_esd": "none",
+        "v3p2_pulldown": "none",
+        "sky130_breakout": "+3V3",
+        "ihp_breakout": "+3V3",
+        "gf180_breakout": "+3V3"
+      }
+    ],
+    "sky130_asw_limits": {
+      "switch_cell": "tt_asw_3v3",
+      "max_path_resistance_ohm": 500,
+      "max_path_capacitance_pf": 5,
+      "max_current_ma": 4
+    },
+    "mini_mosbius_shuttles": {
+      "digital_pins": {
+        "ui_in[0]": "dat_in",
+        "ui_in[1]": "enable",
+        "ui_in[2]": "rst_n",
+        "clk": "clk (shift register posedge clock)",
+        "uo_out[0]": "dat_out",
+        "uses_3v3": true
+      },
+      "ttsky25a_project_490": {
+        "ua[0]": {
+          "j13_letter": "K",
+          "j13_pin": 13,
+          "signal": "bus1"
+        },
+        "ua[1]": {
+          "j13_letter": "C",
+          "j13_pin": 4,
+          "signal": "bus2"
+        },
+        "ua[2]": {
+          "j13_letter": "J",
+          "j13_pin": 12,
+          "signal": "bus3"
+        },
+        "ua[3]": {
+          "j13_letter": "D",
+          "j13_pin": 5,
+          "signal": "bus4"
+        },
+        "ua[4]": {
+          "j13_letter": "G",
+          "j13_pin": 10,
+          "signal": "bus5"
+        },
+        "ua[5]": {
+          "j13_letter": "F",
+          "j13_pin": 7,
+          "signal": "ibias (100 uA nominal)"
+        }
+      },
+      "ttsky26a_project_494": {
+        "ua[0]": {
+          "j13_letter": "K",
+          "j13_pin": 13,
+          "signal": "bus1"
+        },
+        "ua[1]": {
+          "j13_letter": "C",
+          "j13_pin": 4,
+          "signal": "bus2"
+        },
+        "ua[2]": {
+          "j13_letter": "J",
+          "j13_pin": 12,
+          "signal": "bus3"
+        },
+        "ua[3]": {
+          "j13_letter": "D",
+          "j13_pin": 5,
+          "signal": "bus4"
+        },
+        "ua[4]": {
+          "j13_letter": "G",
+          "j13_pin": 10,
+          "signal": "bus5"
+        },
+        "ua[5]": {
+          "j13_letter": "F",
+          "j13_pin": 7,
+          "signal": "ibias (100 uA nominal)"
+        }
+      },
+      "ttsky25b_project_526": {
+        "ua[0]": {
+          "j13_letter": "Q",
+          "j13_pin": 20,
+          "signal": "bus1"
+        },
+        "ua[1]": {
+          "j13_letter": "W",
+          "j13_pin": 28,
+          "signal": "bus2"
+        },
+        "ua[2]": {
+          "j13_letter": "X",
+          "j13_pin": 29,
+          "signal": "bus3"
+        },
+        "ua[3]": {
+          "j13_letter": "R",
+          "j13_pin": 21,
+          "signal": "bus4"
+        },
+        "ua[4]": {
+          "j13_letter": "T",
+          "j13_pin": 23,
+          "signal": "bus5"
+        },
+        "ua[5]": {
+          "j13_letter": "U",
+          "j13_pin": 26,
+          "signal": "ibias (100 uA nominal)"
+        }
+      }
+    }
+  },
+  "rp2350b_gpio_map": {
+    "gpios": [
+      {
+        "gpio": 0,
+        "qfn80_pin": 77,
+        "net": "ctrl_ena",
+        "sdk_role": "CTRL_SEL_ENA (project mux enable)",
+        "exposed_on": [
+          "J5.R46",
+          "J7.5"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 RX",
+        "f2_uart": "UART0 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM0 A",
+        "adc": null
+      },
+      {
+        "gpio": 1,
+        "qfn80_pin": 78,
+        "net": "~{ctrl_sel_rst}",
+        "sdk_role": "CTRL_SEL_nRST (project mux reset)",
+        "exposed_on": [
+          "J5.R43",
+          "J7.6"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 CSn",
+        "f2_uart": "UART0 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM0 B",
+        "adc": null
+      },
+      {
+        "gpio": 2,
+        "qfn80_pin": 79,
+        "net": "ctrl_sel_inc",
+        "sdk_role": "CTRL_SEL_INC (project mux clock/inc)",
+        "exposed_on": [
+          "J5.R47",
+          "J7.4"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 SCK",
+        "f2_uart": "UART0 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM1 A",
+        "adc": null
+      },
+      {
+        "gpio": 3,
+        "qfn80_pin": 80,
+        "net": "/mng0",
+        "sdk_role": "MNG00 (breakout management IO 0)",
+        "exposed_on": [
+          "J5.R42"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 TX",
+        "f2_uart": "UART0 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM1 B",
+        "adc": null
+      },
+      {
+        "gpio": 4,
+        "qfn80_pin": 1,
+        "net": "/mng1",
+        "sdk_role": "MNG01 (breakout EEPROM I2C SDA)",
+        "exposed_on": [
+          "J5.R40"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 RX",
+        "f2_uart": "UART1 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM2 A",
+        "adc": null
+      },
+      {
+        "gpio": 5,
+        "qfn80_pin": 2,
+        "net": "/mng2",
+        "sdk_role": "MNG02 (breakout EEPROM I2C SCL)",
+        "exposed_on": [
+          "J5.R36"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 CSn",
+        "f2_uart": "UART1 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM2 B",
+        "adc": null
+      },
+      {
+        "gpio": 6,
+        "qfn80_pin": 3,
+        "net": "/mng3",
+        "sdk_role": "MNG03",
+        "exposed_on": [
+          "J5.R30"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 SCK",
+        "f2_uart": "UART1 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM3 A",
+        "adc": null
+      },
+      {
+        "gpio": 7,
+        "qfn80_pin": 4,
+        "net": "/mng4",
+        "sdk_role": "MNG04 (10k pull-up on R29)",
+        "exposed_on": [
+          "J5.R26"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 TX",
+        "f2_uart": "UART1 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM3 B",
+        "adc": null
+      },
+      {
+        "gpio": 8,
+        "qfn80_pin": 6,
+        "net": "/mng5",
+        "sdk_role": "MNG05 (10k pull-up on R31)",
+        "exposed_on": [
+          "J5.R22"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 RX",
+        "f2_uart": "UART1 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM4 A",
+        "adc": null
+      },
+      {
+        "gpio": 9,
+        "qfn80_pin": 7,
+        "net": "/mng6",
+        "sdk_role": "MNG06",
+        "exposed_on": [
+          "J5.R18"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 CSn",
+        "f2_uart": "UART1 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM4 B",
+        "adc": null
+      },
+      {
+        "gpio": 10,
+        "qfn80_pin": 8,
+        "net": "/mng7",
+        "sdk_role": "MNG07 (FPGA detect, 10k pull-down R33)",
+        "exposed_on": [
+          "J5.R16"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 SCK",
+        "f2_uart": "UART1 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM5 A",
+        "adc": null
+      },
+      {
+        "gpio": 11,
+        "qfn80_pin": 9,
+        "net": "/RPLED",
+        "sdk_role": "RP_LED (status yellow LED D5 via 510R)",
+        "exposed_on": [],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 TX",
+        "f2_uart": "UART1 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM5 B",
+        "adc": null
+      },
+      {
+        "gpio": 12,
+        "qfn80_pin": 11,
+        "net": "/IREFPWM",
+        "sdk_role": "ANALOG_CURRENT_SOURCE (PWM to U5/Q1 /IREF)",
+        "exposed_on": [],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI1 RX",
+        "f2_uart": "UART0 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM6 A",
+        "adc": null
+      },
+      {
+        "gpio": 13,
+        "qfn80_pin": 12,
+        "net": "/RP2350/GPIO13",
+        "sdk_role": "Unconnected GPIO13",
+        "exposed_on": [],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI1 CSn",
+        "f2_uart": "UART0 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM6 B",
+        "adc": null
+      },
+      {
+        "gpio": 14,
+        "qfn80_pin": 13,
+        "net": "~{project_rst}",
+        "sdk_role": "PROJECT_nRST (ASIC reset)",
+        "exposed_on": [
+          "J5.L53",
+          "J9.2"
+        ],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI1 SCK",
+        "f2_uart": "UART0 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM7 A",
+        "adc": null
+      },
+      {
+        "gpio": 15,
+        "qfn80_pin": 14,
+        "net": "/man_clk",
+        "sdk_role": "MANUAL_PROJCLK (Schmitt-debounced SW3 input; v3.3 rev detect)",
+        "exposed_on": [],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI1 TX",
+        "f2_uart": "UART0 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM7 B",
+        "adc": null
+      },
+      {
+        "gpio": 16,
+        "qfn80_pin": 16,
+        "net": "/project_clk",
+        "sdk_role": "RP_PROJCLK (ASIC project clock)",
+        "exposed_on": [
+          "J5.L57"
+        ],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI0 RX",
+        "f2_uart": "UART0 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM0 A",
+        "adc": null
+      },
+      {
+        "gpio": 17,
+        "qfn80_pin": 17,
+        "net": "ui_in0",
+        "sdk_role": "UI_IN0",
+        "exposed_on": [
+          "J10.1",
+          "J14.1",
+          "J5.L31"
+        ],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI0 CSn",
+        "f2_uart": "UART0 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM0 B",
+        "adc": null
+      },
+      {
+        "gpio": 18,
+        "qfn80_pin": 18,
+        "net": "ui_in1",
+        "sdk_role": "UI_IN1",
+        "exposed_on": [
+          "J10.2",
+          "J14.2",
+          "J5.L33"
+        ],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI0 SCK",
+        "f2_uart": "UART0 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM1 A",
+        "adc": null
+      },
+      {
+        "gpio": 19,
+        "qfn80_pin": 19,
+        "net": "ui_in2",
+        "sdk_role": "UI_IN2",
+        "exposed_on": [
+          "J10.3",
+          "J14.3",
+          "J5.L37"
+        ],
+        "f0_hstx": "HSTX",
+        "f1_spi": "SPI0 TX",
+        "f2_uart": "UART0 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM1 B",
+        "adc": null
+      },
+      {
+        "gpio": 20,
+        "qfn80_pin": 20,
+        "net": "ui_in3",
+        "sdk_role": "UI_IN3",
+        "exposed_on": [
+          "J10.4",
+          "J14.4",
+          "J5.L39"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 RX",
+        "f2_uart": "UART1 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM2 A",
+        "adc": null
+      },
+      {
+        "gpio": 21,
+        "qfn80_pin": 21,
+        "net": "/ui_in4",
+        "sdk_role": "UI_IN4",
+        "exposed_on": [
+          "J14.7",
+          "J5.L41"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 CSn",
+        "f2_uart": "UART1 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM2 B",
+        "adc": null
+      },
+      {
+        "gpio": 22,
+        "qfn80_pin": 22,
+        "net": "/ui_in5",
+        "sdk_role": "UI_IN5",
+        "exposed_on": [
+          "J14.8",
+          "J5.L45"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 SCK",
+        "f2_uart": "UART1 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM3 A",
+        "adc": null
+      },
+      {
+        "gpio": 23,
+        "qfn80_pin": 23,
+        "net": "/ui_in6",
+        "sdk_role": "UI_IN6",
+        "exposed_on": [
+          "J14.9",
+          "J5.L47"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 TX",
+        "f2_uart": "UART1 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM3 B",
+        "adc": null
+      },
+      {
+        "gpio": 24,
+        "qfn80_pin": 25,
+        "net": "/ui_in7",
+        "sdk_role": "UI_IN7",
+        "exposed_on": [
+          "J14.10",
+          "J5.L49"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 RX",
+        "f2_uart": "UART1 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM4 A",
+        "adc": null
+      },
+      {
+        "gpio": 25,
+        "qfn80_pin": 26,
+        "net": "uio0",
+        "sdk_role": "UIO0",
+        "exposed_on": [
+          "J15.1",
+          "J5.L5",
+          "J6.1"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 CSn",
+        "f2_uart": "UART1 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM4 B",
+        "adc": null
+      },
+      {
+        "gpio": 26,
+        "qfn80_pin": 27,
+        "net": "uio1",
+        "sdk_role": "UIO1",
+        "exposed_on": [
+          "J15.2",
+          "J5.L7",
+          "J6.2"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 SCK",
+        "f2_uart": "UART1 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM5 A",
+        "adc": null
+      },
+      {
+        "gpio": 27,
+        "qfn80_pin": 28,
+        "net": "uio2",
+        "sdk_role": "UIO2",
+        "exposed_on": [
+          "J15.3",
+          "J5.L9",
+          "J6.3"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 TX",
+        "f2_uart": "UART1 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM5 B",
+        "adc": null
+      },
+      {
+        "gpio": 28,
+        "qfn80_pin": 36,
+        "net": "uio3",
+        "sdk_role": "UIO3",
+        "exposed_on": [
+          "J15.4",
+          "J5.L13",
+          "J9.1"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 RX",
+        "f2_uart": "UART0 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM6 A",
+        "adc": null
+      },
+      {
+        "gpio": 29,
+        "qfn80_pin": 37,
+        "net": "/uio4",
+        "sdk_role": "UIO4",
+        "exposed_on": [
+          "J15.7",
+          "J5.L15"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 CSn",
+        "f2_uart": "UART0 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM6 B",
+        "adc": null
+      },
+      {
+        "gpio": 30,
+        "qfn80_pin": 38,
+        "net": "/uio5",
+        "sdk_role": "UIO5",
+        "exposed_on": [
+          "J15.8",
+          "J5.L17"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 SCK",
+        "f2_uart": "UART0 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM7 A",
+        "adc": null
+      },
+      {
+        "gpio": 31,
+        "qfn80_pin": 39,
+        "net": "/uio6",
+        "sdk_role": "UIO6",
+        "exposed_on": [
+          "J15.9",
+          "J5.L21"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 TX",
+        "f2_uart": "UART0 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM7 B",
+        "adc": null
+      },
+      {
+        "gpio": 32,
+        "qfn80_pin": 40,
+        "net": "/uio7",
+        "sdk_role": "UIO7",
+        "exposed_on": [
+          "J15.10",
+          "J5.L23"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 RX",
+        "f2_uart": "UART0 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM8 A",
+        "adc": null
+      },
+      {
+        "gpio": 33,
+        "qfn80_pin": 42,
+        "net": "uo_out0",
+        "sdk_role": "UO_OUT0",
+        "exposed_on": [
+          "J16.1",
+          "J4.1",
+          "J5.R19"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 CSn",
+        "f2_uart": "UART0 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM8 B",
+        "adc": null
+      },
+      {
+        "gpio": 34,
+        "qfn80_pin": 43,
+        "net": "uo_out1",
+        "sdk_role": "UO_OUT1",
+        "exposed_on": [
+          "J16.2",
+          "J4.2",
+          "J5.R17"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 SCK",
+        "f2_uart": "UART0 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM9 A",
+        "adc": null
+      },
+      {
+        "gpio": 35,
+        "qfn80_pin": 44,
+        "net": "uo_out2",
+        "sdk_role": "UO_OUT2",
+        "exposed_on": [
+          "J16.3",
+          "J4.3",
+          "J5.R15"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 TX",
+        "f2_uart": "UART0 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM9 B",
+        "adc": null
+      },
+      {
+        "gpio": 36,
+        "qfn80_pin": 45,
+        "net": "uo_out3",
+        "sdk_role": "UO_OUT3",
+        "exposed_on": [
+          "J16.4",
+          "J4.4",
+          "J5.R13"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 RX",
+        "f2_uart": "UART1 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM10 A",
+        "adc": null
+      },
+      {
+        "gpio": 37,
+        "qfn80_pin": 46,
+        "net": "/uo_out4",
+        "sdk_role": "UO_OUT4",
+        "exposed_on": [
+          "J16.7",
+          "J5.R9"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 CSn",
+        "f2_uart": "UART1 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM10 B",
+        "adc": null
+      },
+      {
+        "gpio": 38,
+        "qfn80_pin": 47,
+        "net": "/uo_out5",
+        "sdk_role": "UO_OUT5",
+        "exposed_on": [
+          "J16.8",
+          "J5.R7"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 SCK",
+        "f2_uart": "UART1 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM11 A",
+        "adc": null
+      },
+      {
+        "gpio": 39,
+        "qfn80_pin": 48,
+        "net": "/uo_out6",
+        "sdk_role": "UO_OUT6",
+        "exposed_on": [
+          "J16.9",
+          "J5.R5"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI0 TX",
+        "f2_uart": "UART1 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM11 B",
+        "adc": null
+      },
+      {
+        "gpio": 40,
+        "qfn80_pin": 49,
+        "net": "/uo_out7",
+        "sdk_role": "UO_OUT7",
+        "exposed_on": [
+          "J16.10",
+          "J5.R3"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 RX",
+        "f2_uart": "UART1 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM8 A",
+        "adc": "ADC0"
+      },
+      {
+        "gpio": 41,
+        "qfn80_pin": 52,
+        "net": "/ADC1",
+        "sdk_role": "ADC1",
+        "exposed_on": [
+          "J12.3"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 CSn",
+        "f2_uart": "UART1 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM8 B",
+        "adc": "ADC1"
+      },
+      {
+        "gpio": 42,
+        "qfn80_pin": 53,
+        "net": "/ADC2",
+        "sdk_role": "ADC2",
+        "exposed_on": [
+          "J12.4"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 SCK",
+        "f2_uart": "UART1 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM9 A",
+        "adc": "ADC2"
+      },
+      {
+        "gpio": 43,
+        "qfn80_pin": 54,
+        "net": "/ADC3",
+        "sdk_role": "ADC3",
+        "exposed_on": [
+          "J12.5"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 TX",
+        "f2_uart": "UART1 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM9 B",
+        "adc": "ADC3"
+      },
+      {
+        "gpio": 44,
+        "qfn80_pin": 55,
+        "net": "/ADC4",
+        "sdk_role": "ADC4",
+        "exposed_on": [
+          "J12.8"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 RX",
+        "f2_uart": "UART0 TX",
+        "f3_i2c": "I2C0 SDA",
+        "f4_pwm": "PWM10 A",
+        "adc": "ADC4"
+      },
+      {
+        "gpio": 45,
+        "qfn80_pin": 56,
+        "net": "/ADC5",
+        "sdk_role": "ADC5",
+        "exposed_on": [
+          "J12.7"
+        ],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 CSn",
+        "f2_uart": "UART0 RX",
+        "f3_i2c": "I2C0 SCL",
+        "f4_pwm": "PWM10 B",
+        "adc": "ADC5"
+      },
+      {
+        "gpio": 46,
+        "qfn80_pin": 57,
+        "net": "/RP2350/ADC6",
+        "sdk_role": "Unconnected ADC6",
+        "exposed_on": [],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 SCK",
+        "f2_uart": "UART0 CTS",
+        "f3_i2c": "I2C1 SDA",
+        "f4_pwm": "PWM11 A",
+        "adc": "ADC6"
+      },
+      {
+        "gpio": 47,
+        "qfn80_pin": 58,
+        "net": "/RP2350/ADC7",
+        "sdk_role": "Unconnected ADC7",
+        "exposed_on": [],
+        "f0_hstx": "-",
+        "f1_spi": "SPI1 TX",
+        "f2_uart": "UART0 RTS",
+        "f3_i2c": "I2C1 SCL",
+        "f4_pwm": "PWM11 B",
+        "adc": "ADC7"
+      }
+    ],
+    "special_pins": {
+      "RUN": {
+        "qfn80_pin": 35,
+        "net": "/RUN"
+      },
+      "SWCLK": {
+        "qfn80_pin": 33,
+        "net": "/RP2350/SWCLK"
+      },
+      "SWDIO": {
+        "qfn80_pin": 34,
+        "net": "/RP2350/SWDIO"
+      },
+      "QSPI_SS": {
+        "qfn80_pin": 75,
+        "net": "/BOOT"
+      }
+    }
+  },
+  "power_and_analog_circuits": {
+    "power_tree": {
+      "usbc_connector": "J1 (USB-TYPE-C-019, 5.1k CC pull-downs R2/R3)",
+      "ptc_fuse_f1": {
+        "part": "0ZCK0035FF2G",
+        "hold_current_ma": 350
+      },
+      "ferrite_bead_fb1": {
+        "part": "MFBM1V1608-121-R",
+        "impedance_100mhz_ohm": 120
+      },
+      "ldo_u1": {
+        "part": "TLV1117LV33DCYR",
+        "output_v": 3.3,
+        "max_current_ma": 1000
+      },
+      "baseline_board_draw_ma": [
+        180,
+        200
+      ],
+      "remaining_f1_wing_budget_ma": 150
+    },
+    "iref_source_v3p3": {
+      "header": "J11 (Pin 1=GND, Pin 2=/IREF)",
+      "pwm_gpio": "GPIO12 (/IREFPWM, 1 MHz PWM, active-low duty 0xffff - level)",
+      "lpf": "2-stage RC: R34=10k, C22=1uF, R35=10k, C23=1uF",
+      "opamp": "U5 (MCP6001UT-I/OT)",
+      "pmos": "Q1 (DMG2305UX-7)",
+      "sense_resistor_ohm": 10000,
+      "max_theoretical_current_ua": 330,
+      "sdk_nominal_max_ua": 250,
+      "compliance_at_100ua_v": 2.2,
+      "compliance_at_250ua_v": 0.7
+    },
+    "digital_loading": {
+      "sw1_ui_in_pullups": "SW1 ON connects ui_in[0..7] to +3V3 via 1k resistors (R1, R4..R10)",
+      "u4_7seg_load": "uo_out[0..7] drive 7-seg U4 (Vf~2.0V) via 510R resistors through cuttable B.Cu jumpers JP2..JP9",
+      "project_clk_jumper": "JP1 (F.Cu bridged) connects GPIO16 (/project_clk) to J9.3 (ext_project_clk)",
+      "project_rst_drive": "SW4 -> R22/C20 -> U3 (NC7SP14P5X) -> R23 (1k) -> ~project_rst; GPIO14 directly connected"
+    }
+  },
+  "breakout_envelope": {
+    "breakout_size_mm": [
+      50.0,
+      50.0
+    ],
+    "v3p3_bounds_tl": {
+      "x_min": 20.225,
+      "x_max": 70.225,
+      "y_min": 11.8,
+      "y_max": 61.8
+    },
+    "v3p3_bounds_bl": {
+      "x_min": 20.225,
+      "x_max": 70.225,
+      "y_min": 23.2,
+      "y_max": 73.2
+    },
+    "v3p2_bounds_bl": {
+      "x_min": 20.225,
+      "x_max": 70.225,
+      "y_min": 23.2,
+      "y_max": 73.2
+    },
+    "df12_mating_height_mm": 5.0,
+    "pry_corners_bl": [
+      [
+        20.225,
+        73.2
+      ],
+      [
+        70.225,
+        23.2
+      ]
+    ]
+  },
+  "b_cu_components": [
+    {
+      "designator": "JP2",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        56.5
+      ],
+      "center_bl": [
+        61.2,
+        28.5
+      ]
+    },
+    {
+      "designator": "JP3",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        57.943
+      ],
+      "center_bl": [
+        61.2,
+        27.057
+      ]
+    },
+    {
+      "designator": "JP4",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        59.386
+      ],
+      "center_bl": [
+        61.2,
+        25.614
+      ]
+    },
+    {
+      "designator": "JP5",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        60.829
+      ],
+      "center_bl": [
+        61.2,
+        24.171
+      ]
+    },
+    {
+      "designator": "JP6",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        62.271
+      ],
+      "center_bl": [
+        61.2,
+        22.729
+      ]
+    },
+    {
+      "designator": "JP7",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        63.714
+      ],
+      "center_bl": [
+        61.2,
+        21.286
+      ]
+    },
+    {
+      "designator": "JP8",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        65.157
+      ],
+      "center_bl": [
+        61.2,
+        19.843
+      ]
+    },
+    {
+      "designator": "JP9",
+      "value": "SolderJumper_2_Bridged",
+      "footprint": "TinyTapeout:SolderJumper-2_0603",
+      "center_tl": [
+        61.2,
+        66.6
+      ],
+      "center_bl": [
+        61.2,
+        18.4
+      ]
+    },
+    {
+      "designator": "TTLOGO1",
+      "value": "TT_logo",
+      "footprint": "Logos:TT_logo",
+      "center_tl": [
+        42.46,
+        30.6
+      ],
+      "center_bl": [
+        42.46,
+        54.4
+      ]
+    }
+  ],
+  "emi_keepout_zones": [
+    {
+      "designator": "U6",
+      "value": "RP2350-QFN80",
+      "description": "RP2350B QFN-80 MCU (150 MHz system clock, SMPS, USB)",
+      "center_tl": [
+        43.317,
+        51.035
+      ],
+      "center_bl": [
+        43.317,
+        33.965
+      ],
+      "keepout_box_bl": {
+        "x_min": 37.32,
+        "x_max": 49.32,
+        "y_min": 27.97,
+        "y_max": 39.97
+      }
+    },
+    {
+      "designator": "L1",
+      "value": "3.3u",
+      "description": "3.3 uH Core SMPS Power Inductor (VREG_LX switching node)",
+      "center_tl": [
+        46.95,
+        40.6
+      ],
+      "center_bl": [
+        46.95,
+        44.4
+      ],
+      "keepout_box_bl": {
+        "x_min": 43.95,
+        "x_max": 49.95,
+        "y_min": 41.4,
+        "y_max": 47.4
+      }
+    },
+    {
+      "designator": "Y1",
+      "value": "12.0MHz",
+      "description": "12.000 MHz Crystal Oscillator",
+      "center_tl": [
+        43.1,
+        62.3
+      ],
+      "center_bl": [
+        43.1,
+        22.7
+      ],
+      "keepout_box_bl": {
+        "x_min": 40.1,
+        "x_max": 46.1,
+        "y_min": 20.2,
+        "y_max": 25.2
+      }
+    },
+    {
+      "designator": "U7",
+      "value": "W25Q32JVSS",
+      "description": "W25Q32JVSS QSPI Flash (high-speed XIP bus)",
+      "center_tl": [
+        45.2,
+        32.9
+      ],
+      "center_bl": [
+        45.2,
+        52.1
+      ],
+      "keepout_box_bl": {
+        "x_min": 41.2,
+        "x_max": 49.2,
+        "y_min": 48.1,
+        "y_max": 56.1
+      }
+    },
+    {
+      "designator": "J1",
+      "value": "USB_C",
+      "description": "USB-C Receptacle (USB D+/D- and VBUSRW)",
+      "center_tl": [
+        76.21,
+        2.5
+      ],
+      "center_bl": [
+        76.21,
+        82.5
+      ],
+      "keepout_box_bl": {
+        "x_min": 70.21,
+        "x_max": 82.21,
+        "y_min": 77.5,
+        "y_max": 87.5
+      }
+    },
+    {
+      "designator": "U4",
+      "value": "157112V12700",
+      "description": "7-Segment Common-Cathode LED Display (510R LED switching)",
+      "center_tl": [
+        75.5,
+        61.5
+      ],
+      "center_bl": [
+        75.5,
+        23.5
+      ],
+      "keepout_box_bl": {
+        "x_min": 69.5,
+        "x_max": 81.5,
+        "y_min": 15.5,
+        "y_max": 31.5
+      }
+    },
+    {
+      "designator": "U1",
+      "value": "TLV1117LV33",
+      "description": "TLV1117LV33 3.3V LDO Regulator (thermal dissipation zone)",
+      "center_tl": [
+        71.65,
+        31.75
+      ],
+      "center_bl": [
+        71.65,
+        53.25
+      ],
+      "keepout_box_bl": {
+        "x_min": 67.65,
+        "x_max": 75.65,
+        "y_min": 49.25,
+        "y_max": 57.25
+      }
+    },
+    {
+      "designator": "U5",
+      "value": "MCP6001-OT",
+      "description": "MCP6001 Op-Amp for /IREF Current Source",
+      "center_tl": [
+        12.766,
+        6.936
+      ],
+      "center_bl": [
+        12.766,
+        78.064
+      ],
+      "keepout_box_bl": {
+        "x_min": 10.27,
+        "x_max": 15.27,
+        "y_min": 75.56,
+        "y_max": 80.56
+      }
+    },
+    {
+      "designator": "SW1",
+      "value": "193-8MSR",
+      "description": "8-pos Piano DIP Switch (ui_in[0..7])",
+      "center_tl": [
+        11.5,
+        30.0
+      ],
+      "center_bl": [
+        11.5,
+        55.0
+      ],
+      "keepout_box_bl": {
+        "x_min": 5.5,
+        "x_max": 17.5,
+        "y_min": 44.0,
+        "y_max": 66.0
+      }
+    }
+  ]
+}
