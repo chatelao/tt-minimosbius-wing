@@ -20,7 +20,7 @@ Hardware specification, KiCad-extracted interface documentation, and 3D CAD refe
 - **Complete Stack STEP:** [`cad/wing-draft/devboard_carrier_wing_stack.step`](cad/wing-draft/devboard_carrier_wing_stack.step) (`21.30 MiB`, AP214 colored)
 - **Wing Layout Draft STEP:** [`cad/wing-draft/wing_layout_draft.step`](cad/wing-draft/wing_layout_draft.step) (`140 × 125 mm` under-carrier on `10 mm` standoffs + `5 mm` bench feet)
 - **Stack glTF Preview:** [`cad/wing-draft/devboard_carrier_wing_stack.glb`](cad/wing-draft/devboard_carrier_wing_stack.glb)
-- **Layout Details:** [`cad/wing-draft/README.md`](cad/wing-draft/README.md)
+- **Layout & Bill of Materials (BOM):** [`cad/wing-draft/README.md`](cad/wing-draft/README.md#4-bill-of-materials-bom--analog-wing-v1-draft)
 
 ## System Architecture
 
