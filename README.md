@@ -18,9 +18,9 @@ Hardware specification, KiCad-extracted interface documentation, and 3D CAD refe
 ![Complete 3-Board Stack Render](cad/wing-draft/renders/stack_render.png)
 
 - **Complete Stack STEP:** [`cad/wing-draft/devboard_carrier_wing_stack.step`](cad/wing-draft/devboard_carrier_wing_stack.step) (`21.30 MiB`, AP214 colored)
-- **Wing Layout Draft STEP:** [`cad/wing-draft/wing_layout_draft.step`](cad/wing-draft/wing_layout_draft.step) (`140 × 125 mm` under-carrier on `10 mm` standoffs + `5 mm` bench feet)
+- **Wing Layout Draft STEP:** [`cad/wing-draft/wing_layout_draft.step`](cad/wing-draft/wing_layout_draft.step) (`100 × 100 mm` JLCPCB promo-tier under-carrier on `10 mm` standoffs + `5 mm` bench feet)
 - **Stack glTF Preview:** [`cad/wing-draft/devboard_carrier_wing_stack.glb`](cad/wing-draft/devboard_carrier_wing_stack.glb)
-- **Layout & Bill of Materials (BOM):** [`cad/wing-draft/README.md`](cad/wing-draft/README.md#4-bill-of-materials-bom--analog-wing-v1-draft)
+- **Layout & Bill of Materials (BOM):** [`cad/wing-draft/README.md`](cad/wing-draft/README.md#4-bill-of-materials-bom--100--100-mm-analog-wing-v2-compact)
 
 ## System Architecture
 

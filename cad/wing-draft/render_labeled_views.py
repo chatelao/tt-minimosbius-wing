@@ -154,8 +154,8 @@ def render_wing_top_labeled(wing_meshes: List[Dict]) -> Image.Image:
     pl.add_lines(pts, color="#38bdf8", width=4, connected=True)
     pl.enable_parallel_projection()
     pl.enable_anti_aliasing("ssaa")
-    pl.camera_position = [(42.5, 47.5, 240), (42.5, 47.5, -10.0), (0, 1, 0)]
-    pl.camera.parallel_scale = 88
+    pl.camera_position = [(49.0, 49.0, 240), (49.0, 49.0, -10.0), (0, 1, 0)]
+    pl.camera.parallel_scale = 72
     pl.render()
 
     raw_path = SCRIPT_DIR / "renders" / "_tmp_wing_top.png"
@@ -163,37 +163,38 @@ def render_wing_top_labeled(wing_meshes: List[Dict]) -> Image.Image:
 
     Z = -8.0
     targets = [
-        # Top row (4 spread across top margin)
-        ((-18.0, 104.0, Z), "TP: ua[0..4], VREF, VMID, GND", "Keystone scope probe and adjacent GND spring test loops.", (245, 158, 11), (620, 120), "left"),
-        ((-4.0, 104.0, Z), "EXT_GEN_IN (BNC)", "THT coaxial input with 50R termination and clamping.", (56, 189, 248), (1040, 120), "center"),
-        ((16.0, 103.5, Z), "U_CLAMP (1k + BAT54S)", "Clamps ua[x] inputs safely to GND and VREF_ASIC.", (239, 68, 68), (1460, 120), "center"),
-        ((34.0, 103.0, Z), "AUDIO_IN (3.5mm TRS)", "Stereo-to-mono summed audio biased to V_MID = 1/2 VREF.", (34, 197, 94), (1880, 120), "center"),
-        ((52.0, 103.0, Z), "RV_AUDIO_LVL", "Logarithmic attenuator scaling line audio for 1.2V-3.3V.", (34, 197, 94), (2060, 210), "right"),
-        ((44.0, 93.0, Z), "J_ANALOG_IDC (2x16: /A../X)", "Wrap-around ribbon header linking to Demoboard J13.", (56, 189, 248), (2060, 290), "right"),
-        # Left column (11 evenly spaced from Y=210 to 1460)
-        ((16.0, 93.0, Z), "J_PATCH_MATRIX (6-CH)", "Routes any 6 J13 pins to bus1..5 and ibias per shuttle.", (56, 189, 248), (620, 235), "left"),
-        ((4.0, 78.5, -10.0), "MT1 SLOT (v3.2 & v3.3)", "Slotted M3 standoff mount fitting both 80 mm and 85 mm boards.", (245, 158, 11), (620, 345), "left"),
-        ((-15.0, 82.0, Z), "J_DMM (GND, VREF, IBIAS)", "2 mm lab jacks and inline current-shunt jumper for DMMs.", (34, 197, 94), (620, 455), "left"),
-        ((-14.0, 68.0, Z), "U_LM334 (13-250 uA Bias)", "Temp-compensated bias current source with >2V compliance.", (245, 158, 11), (620, 575), "left"),
-        ((-14.0, 58.0, Z), "SW_KF (K/F Range)", "Selects bias current range and 1N4148 thermal compensation.", (245, 158, 11), (620, 695), "left"),
-        ((-14.0, 42.0, Z), "RV_DC_SWEEP (0..VREF)", "Thumbwheel pot sweeping DC stimulus across 0..VREF_ASIC.", (56, 189, 248), (620, 865), "left"),
-        ((-14.0, 24.0, Z), "RV_IBIAS (Current Pot)", "Thumbwheel pot adjusting LM334 reference bias current.", (56, 189, 248), (620, 1055), "left"),
-        ((-18.0, 6.0, Z), "SW_STEP (20%->80% VREF)", "Debounced button injecting a ratiometric step for transient tests.", (239, 68, 68), (620, 1235), "left"),
-        ((-8.0, 6.0, Z), "SW_TRIG (to uio)", "User trigger button routed to a spare digital uio pin.", (239, 68, 68), (620, 1365), "left"),
+        # Top row (above Y=99)
+        ((4.0, 95.0, Z), "J_EXT_GEN_SMA (SMA)", "Compact 6.4 mm coax input with 50R termination and clamping.", (56, 189, 248), (610, 120), "left"),
+        ((15.0, 96.5, Z), "TP: ua[0..4], VREF, GND", "Keystone scope probe and adjacent GND spring test loops.", (245, 158, 11), (980, 120), "center"),
+        ((45.5, 96.5, Z), "J_DMM (GND, VREF, IBIAS)", "2.54 mm pin/loop taps and inline current-shunt jumper for DMMs.", (34, 197, 94), (1380, 120), "center"),
+        ((58.0, 96.2, Z), "SW_STEP (20%->80% VREF)", "Debounced button injecting a ratiometric step for transient tests.", (239, 68, 68), (1760, 120), "center"),
+        ((65.0, 96.2, Z), "SW_TRIG (to uio)", "User trigger button routed to a spare digital uio pin.", (239, 68, 68), (2060, 150), "right"),
+        ((91.5, 92.2, Z), "AUDIO_IN (3.5mm TRS)", "Stereo-to-mono summed audio biased to V_MID = 1/2 VREF.", (34, 197, 94), (2060, 245), "right"),
+        # Left column (pointing into top-left, MT1, and B.Cu apron)
+        ((14.5, 89.2, Z), "J_PATCH_MATRIX (6-CH)", "Compact 6-ch crosspoint mapping J13 pins to bus1..5 & ibias.", (56, 189, 248), (610, 240), "left"),
+        ((14.0, 91.5, -12.5), "[B.Cu] U_LM334 (13-250 uA)", "Temp-compensated bias current source mounted on apron B.Cu.", (245, 158, 11), (610, 345), "left"),
+        ((32.0, 91.5, -12.5), "[B.Cu] U_CLAMP (1k+BAT54S)", "Clamps ua[x] inputs safely to GND and VREF_ASIC (apron B.Cu).", (239, 68, 68), (610, 450), "left"),
+        ((45.5, 89.8, Z), "J_ANALOG_IDC (2x16: /A../X)", "Wrap-around ribbon header linking to Demoboard J13.", (56, 189, 248), (610, 555), "left"),
+        ((55.0, 91.5, -12.5), "[B.Cu] SW_KF (K/F Range)", "Selects LM334 bias current range and 1N4148 compensation.", (245, 158, 11), (610, 660), "left"),
+        ((4.0, 78.5, -10.0), "MT1 SLOT (v3.2 & v3.3)", "Slotted M3 standoff mount fitting both 80 mm and 85 mm boards.", (245, 158, 11), (610, 765), "left"),
+        ((4.0, 4.0, -10.0), "SUP1 Nylon Bumper (BL)", "10 mm non-conductive corner rest absorbing cable/button torque.", (148, 163, 184), (610, 1460), "left"),
         # Bottom center
-        ((77.0, 8.5, -10.0), "MT2 M3 (77.0, 8.5)", "Fixed 10 mm M3 standoff anchor invariant across v3.2 and v3.3.", (245, 158, 11), (1380, 1665), "center"),
-        # Right column (11 evenly spaced from Y=380 to 1560)
-        ((106.5, 90.0, Z), "J_USB_WING (Opt 5V)", "Isolated 5V input bypassing ETR F1 350 mA fuse limit.", (148, 163, 184), (2060, 385), "right"),
-        ((98.0, 76.0, Z), "SW_VREF (1.2/1.5/1.8/3.3V)", "Selects target ASIC rail or Auto-Sense flying lead.", (239, 68, 68), (2060, 495), "right"),
-        ((92.0, 66.0, Z), "U_LDO (Low-Noise 3.3V)", "Supplies clean 3.3V analog rail with >=1.45V USB dropout.", (239, 68, 68), (2060, 605), "right"),
-        ((105.0, 61.5, Z), "LED_SIG (Wht) / CLIP (Red)", "Precision rectifier level LED and 10%/90% window clip LED.", (245, 158, 11), (2060, 715), "right"),
-        ((92.0, 52.0, Z), "J7_PWR_IDC (VBUS, 3V3, MUX)", "Taps fused 5V VBUS and +3V3 from Demoboard J7.", (239, 68, 68), (2060, 825), "right"),
-        ((104.0, 52.0, Z), "U_DAC (MCP4922 12-bit)", "SPI1 DAC referenced to VREF_ASIC; cannot overdrive ASIC.", (56, 189, 248), (2060, 935), "right"),
-        ((104.0, 41.0, Z), "U_BUF (Quad RRIO Op-Amp)", "Buffers bus1/2/4 and DC sweep to 50R outputs and ADCs.", (56, 189, 248), (2060, 1045), "right"),
-        ((92.0, 32.0, Z), "J12_ADC_IDC (SPI1+ADC4/5)", "Bridges SPI1 DAC and 48.2 kHz AAF ADC channels to J12.", (34, 197, 94), (2060, 1155), "right"),
-        ((108.0, 26.0, Z), "CH1_OUT (50R BNC)", "Buffered analog output channel 1 for bench oscilloscopes.", (56, 189, 248), (2060, 1280), "right"),
-        ((108.0, 8.0, Z), "CH2_OUT (50R BNC)", "Buffered analog output channel 2 for bench oscilloscopes.", (56, 189, 248), (2060, 1405), "right"),
-        ((98.0, -7.0, Z), "HP_OUT (3.5mm TRS)", "AC-coupled 68R-protected headphone jack for acoustic tests.", (34, 197, 94), (2060, 1535), "right"),
+        ((77.0, 8.5, -10.0), "MT2 M3 (77.0, 8.5)", "Fixed 10 mm M3 standoff anchor invariant across v3.2 and v3.3.", (245, 158, 11), (1320, 1665), "center"),
+        # Right column (F.Cu controls & connectors + B.Cu SMD ICs)
+        ((91.5, 81.0, -13.0), "[B.Cu] J_USB_WING (Opt 5V)", "Isolated 5V input on apron B.Cu bypassing ETR F1 350 mA fuse.", (148, 163, 184), (2060, 340), "right"),
+        ((92.5, 79.5, Z), "RV_AUDIO_LVL", "Logarithmic attenuator scaling line audio for 1.2V-3.3V.", (34, 197, 94), (2060, 435), "right"),
+        ((92.5, 69.0, Z), "RV_DC_SWEEP (0..VREF)", "Thumbwheel pot sweeping DC stimulus across 0..VREF_ASIC.", (56, 189, 248), (2060, 530), "right"),
+        ((91.5, 68.0, -12.5), "[B.Cu] U_LDO (Low-Noise 3.3V)", "Supplies clean 3.3V analog rail on apron B.Cu (>=1.45V dropout).", (239, 68, 68), (2060, 625), "right"),
+        ((92.5, 58.5, Z), "RV_IBIAS (Current Pot)", "Thumbwheel pot adjusting LM334 reference bias current.", (56, 189, 248), (2060, 720), "right"),
+        ((92.5, 50.0, Z), "SW_VREF (1.2/1.5/1.8/3.3V)", "Selects target ASIC rail or Auto-Sense flying lead.", (239, 68, 68), (2060, 815), "right"),
+        ((91.5, 52.0, -12.5), "[B.Cu] U_DAC (MCP4922 12-bit)", "SPI1 DAC on apron B.Cu referenced to VREF_ASIC.", (56, 189, 248), (2060, 910), "right"),
+        ((96.5, 41.5, Z), "LED_SIG (Wht) / CLIP (Red)", "Precision rectifier level LED and 10%/90% window clip LED.", (245, 158, 11), (2060, 1005), "right"),
+        ((90.5, 41.5, Z), "J_PWR_IDC (2x3: VBUS/3V3)", "Compact 2x3 ribbon header tapping VBUS 5V & +3V3 from J7.", (239, 68, 68), (2060, 1100), "right"),
+        ((91.5, 38.0, -12.5), "[B.Cu] U_BUF (Quad RRIO Op-Amp)", "Buffers bus1/2/4 and DC sweep on apron B.Cu.", (56, 189, 248), (2060, 1195), "right"),
+        ((90.5, 28.5, Z), "J_ADC_IDC (2x5: SPI1+ADC4/5)", "Bridges SPI1 DAC and 48.2 kHz AAF ADC channels to J12.", (34, 197, 94), (2060, 1290), "right"),
+        ((94.8, 17.0, Z), "CH1_OUT_SMA (50R SMA)", "Buffered analog output ch1 (use SMA-to-BNC for bench scope).", (56, 189, 248), (2060, 1385), "right"),
+        ((94.8, 9.5, Z), "CH2_OUT_SMA (50R SMA)", "Buffered analog output ch2 (use SMA-to-BNC for bench scope).", (56, 189, 248), (2060, 1480), "right"),
+        ((92.2, 2.0, Z), "HP_OUT (3.5mm TRS)", "AC-coupled 68R-protected headphone jack for acoustic tests.", (34, 197, 94), (2060, 1575), "right"),
     ]
 
     proj = project_points(pl, [t[0] for t in targets], H)
@@ -208,13 +209,13 @@ def render_wing_top_labeled(wing_meshes: List[Dict]) -> Image.Image:
     f_sub = ImageFont.truetype(FONT_REG, 18)
     draw.text(
         (28, 16),
-        "Analog-Wing Top Layout (140 x 125 mm, Z = -10.0 mm) — Connectors & Signals",
+        "Analog-Wing Top Layout (100 x 100 mm JLCPCB Tier, Z = -10.0 mm) — Connectors & Signals",
         font=f_title,
         fill=(15, 23, 42),
     )
     draw.text(
         (28, 50),
-        "Cyan Box = Demoboard 85 x 85 mm Shadow (AGND Guard Plane Only — 0 Active Components) | USB-C & PMOD Corridors Unobstructed",
+        "Offset 14 mm L-Apron | Cyan Box = Demoboard 85 x 85 mm Shadow (AGND Guard Plane Only) | [B.Cu] = Underside Apron SMD",
         font=f_sub,
         fill=(51, 65, 85),
     )
